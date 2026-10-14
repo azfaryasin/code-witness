@@ -3,6 +3,7 @@ from typing import Annotated
 
 from app.core.config import Settings
 from app.core.errors import InputError, MissingError
+from app.coverage.service import CoverageService
 from app.graph.store import GraphStore
 from app.models.domain import (
     Commit,
@@ -13,6 +14,15 @@ from app.models.domain import (
     RegisterRequest,
     Repository,
 )
+from app.models.evidence import (
+    CoverageRequest,
+    CoverageRun,
+    EvidenceGraph,
+    Investigation,
+    InvestigationRequest,
+    Suspect,
+)
+from app.ranking.service import RankingService
 from app.services.indexer import Indexer
 from app.services.repository import RepositoryManager
 from fastapi import FastAPI, Path
@@ -27,7 +37,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(
         title="CodeWitness",
         version="0.1.0",
-        description="Phase 1/2 foundation",
+        description="Revision-aware coverage and evidence-tier suspect ranking",
         responses={
             400: {"model": ErrorResponse},
             404: {"model": ErrorResponse},
@@ -79,6 +89,45 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             return Indexer(manager, graph).index(
                 repository(repository_id), request.good, request.bad
             )
+
+    coverage = CoverageService(settings, manager, graph)
+    ranking = RankingService(manager, graph, coverage)
+
+    @app.post(
+        "/api/v1/repositories/{repository_id}/coverage", response_model=CoverageRun, status_code=201
+    )
+    def run_coverage(repository_id: RepositoryId, request: CoverageRequest):
+        with lock:
+            return coverage.run(
+                repository(repository_id),
+                request.revision,
+                request.test_id,
+                request.timeout_seconds,
+            )
+
+    @app.get("/api/v1/test-runs/{run_id}", response_model=CoverageRun)
+    def get_run(run_id: str):
+        return graph.run(run_id)
+
+    @app.post("/api/v1/investigations", response_model=Investigation, status_code=201)
+    def investigate(request: InvestigationRequest):
+        with lock:
+            return ranking.investigate(repository(request.repository_id), request)
+
+    @app.get("/api/v1/investigations/{investigation_id}", response_model=Investigation)
+    def get_investigation(investigation_id: str):
+        return graph.investigation(investigation_id)
+
+    @app.get("/api/v1/investigations/{investigation_id}/suspects", response_model=list[Suspect])
+    def suspects(investigation_id: str):
+        return graph.investigation(investigation_id).suspects
+
+    @app.get(
+        "/api/v1/investigations/{investigation_id}/suspects/{suspect_id}/evidence",
+        response_model=EvidenceGraph,
+    )
+    def suspect_evidence(investigation_id: str, suspect_id: str):
+        return graph.evidence(investigation_id, suspect_id)
 
     return app
 

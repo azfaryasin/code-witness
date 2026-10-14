@@ -18,6 +18,7 @@ services:
     environment:
       FALKORDB_HOST: graph
       CODEWITNESS_REPOSITORY_ROOTS: /repositories
+      CODEWITNESS_TRUSTED_REPOSITORIES: ${CODEWITNESS_TRUSTED_REPOSITORIES:-}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

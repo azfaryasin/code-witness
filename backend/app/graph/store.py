@@ -18,6 +18,7 @@ LABELS = (
     "Failure",
     "Experiment",
     "IndexRange",
+    "Investigation",
 )
 
 
@@ -35,7 +36,7 @@ class GraphStore:
         ).select_graph(self.settings.graph_name)
 
     def query(self, statement: str, params: dict | None = None):
-        return self.graph.query(statement, params or {}).result_set
+        return self.graph.query(statement, params or {}, timeout=5000).result_set
 
     def ready(self) -> None:
         self.query("RETURN 1")
@@ -143,4 +144,116 @@ class GraphStore:
             "SET i.good=$good,i.bad=$bad,i.status='COMPLETED' "
             "MERGE (r)-[:INDEXED]->(i)",
             {"repo": repo.id, "key": key(repo.id, good, bad), "good": good, "bad": bad},
+        )
+
+    def save_run(self, run) -> None:
+        from app.models.evidence import CoverageRun
+
+        run = CoverageRun.model_validate(run)
+        existing = self.query("MATCH (r:TestRun {key:$id}) RETURN r.payload", {"id": run.id})
+        if existing and existing[0][0]:
+            if CoverageRun.model_validate_json(existing[0][0]) != run:
+                from app.core.errors import InputError
+
+                raise InputError("Recorded TestRun evidence is immutable")
+            return
+        self.query(
+            "MATCH (:Repository {key:$repository})-[:HAS_COMMIT]->(c:Commit {sha:$revision}) "
+            "MERGE (t:Test {key:$test}) SET t.node_id=$node_id,t.revision=$revision "
+            "MERGE (r:TestRun {key:$id}) SET r.revision=$revision,r.repository_id=$repository "
+            "MERGE (r)-[:EXECUTES]->(t) MERGE (r)-[:AT_REVISION]->(c)",
+            {
+                "repository": run.repository_id,
+                "revision": run.revision,
+                "test": run.test_key,
+                "node_id": run.test_id,
+                "id": run.id,
+            },
+        )
+        if run.coverage_status == "AVAILABLE":
+            for function in run.functions:
+                self.query(
+                    "MATCH (r:TestRun {key:$run}),(f:FunctionVersion {key:$function}) "
+                    "WHERE f.revision=r.revision MERGE (r)-[c:COVERS]->(f) "
+                    "SET c.lines=$lines",
+                    {"run": run.id, "function": function.function_id, "lines": function.lines},
+                )
+            for path, coverage in run.files.items():
+                if coverage.test_lines:
+                    self.query(
+                        "MATCH (r:TestRun {key:$run}),(f:FileVersion {key:$file}) "
+                        "WHERE r.revision=f.revision MERGE (r)-[c:COVERS_FILE]->(f) "
+                        "SET c.lines=$lines",
+                        {
+                            "run": run.id,
+                            "file": key(run.repository_id, run.revision, path),
+                            "lines": coverage.test_lines,
+                        },
+                    )
+        if run.outcome == "FAILED":
+            self.query(
+                "MATCH (r:TestRun {key:$id}) MERGE (f:Failure {key:$failure}) "
+                "SET f.kind='pytest_assertion',f.test_run_id=$id "
+                "MERGE (r)-[:OBSERVED]->(f)",
+                {"id": run.id, "failure": key(run.id, "failure")},
+            )
+        self.query(
+            "MATCH (r:TestRun {key:$id}) SET r.payload=$payload",
+            {"id": run.id, "payload": run.model_dump_json()},
+        )
+
+    def run(self, run_id: str):
+        from app.models.evidence import CoverageRun
+
+        rows = self.query("MATCH (r:TestRun {key:$id}) RETURN r.payload", {"id": run_id})
+        if not rows or not rows[0][0]:
+            raise MissingError("Completed test run not found")
+        return CoverageRun.model_validate_json(rows[0][0])
+
+    def covered_functions(self, run_id: str):
+        from app.graph.evidence_queries import COVERED_FUNCTIONS
+
+        return self.query(COVERED_FUNCTIONS, {"run": run_id})
+
+    def save_investigation(self, investigation):
+        self.query(
+            "MERGE (i:Investigation {key:$id}) SET i.payload=$payload "
+            "WITH i MATCH (g:TestRun {key:$good}),(b:TestRun {key:$bad}) "
+            "MERGE (i)-[:BASELINE]->(g) MERGE (i)-[:FAILING_RUN]->(b)",
+            {
+                "id": investigation.id,
+                "payload": investigation.model_dump_json(),
+                "good": investigation.good_run_id,
+                "bad": investigation.bad_run_id,
+            },
+        )
+
+    def investigation(self, investigation_id: str):
+        from app.models.evidence import Investigation
+
+        rows = self.query(
+            "MATCH (i:Investigation {key:$id}) RETURN i.payload", {"id": investigation_id}
+        )
+        if not rows:
+            raise MissingError("Investigation not found")
+        return Investigation.model_validate_json(rows[0][0])
+
+    def evidence(self, investigation_id: str, suspect_id: str):
+        from app.graph.evidence_queries import EVIDENCE_EDGES, EVIDENCE_NODES
+        from app.models.evidence import EvidenceEdge, EvidenceGraph, EvidenceNode
+
+        investigation = self.investigation(investigation_id)
+        suspect = next((s for s in investigation.suspects if s.id == suspect_id), None)
+        if suspect is None:
+            raise MissingError("Suspect not found in this investigation")
+        params = {"ids": suspect.evidence_ids}
+        return EvidenceGraph(
+            nodes=[
+                EvidenceNode(id=r[0], labels=r[1], revision=r[2], path=r[3], function=r[4])
+                for r in self.query(EVIDENCE_NODES, params)
+            ],
+            edges=[
+                EvidenceEdge(source=r[0], target=r[1], relationship=r[2])
+                for r in self.query(EVIDENCE_EDGES, params)
+            ],
         )

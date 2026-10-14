@@ -3,7 +3,7 @@ name = "codewitness"
 version = "0.1.0"
 description = "Revision-aware evidence for code regression investigations"
 requires-python = ">=3.12"
-dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "falkordb>=1.2,<2", "pydantic>=2.10,<3"]
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1", "falkordb>=1.2,<2", "pydantic>=2.10,<3", "pytest>=8,<10", "pytest-cov>=7,<8", "coverage>=7.10,<8"]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]

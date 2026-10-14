@@ -1,5 +1,6 @@
 """Run tests against a disposable real FalkorDBLite server (no mocks)."""
 
+import argparse
 import os
 import socket
 import subprocess
@@ -14,6 +15,11 @@ from redis.exceptions import RedisError
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--example-output", type=Path, help="Export a real unrelated-change fixture investigation"
+    )
+    args = parser.parse_args()
     binaries = Path(redislite.__file__).parent / "bin"
     with socket.socket() as reservation:
         reservation.bind(("127.0.0.1", 0))
@@ -58,6 +64,8 @@ def main():
                     "FALKORDB_HOST": "127.0.0.1",
                     "FALKORDB_PORT": str(port),
                 }
+                if args.example_output:
+                    env["CODEWITNESS_EXAMPLE_OUTPUT"] = str(args.example_output.resolve())
                 return subprocess.run(
                     [sys.executable, "-m", "pytest", "-q"], env=env, timeout=120
                 ).returncode
