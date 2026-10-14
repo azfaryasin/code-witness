@@ -98,6 +98,8 @@ class EvidenceNode(BaseModel):
     revision: str | None = None
     path: str | None = None
     function: str | None = None
+    start: int | None = None
+    end: int | None = None
 
 
 class EvidenceEdge(BaseModel):

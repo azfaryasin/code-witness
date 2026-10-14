@@ -30,12 +30,14 @@ from app.models.verification import (
     VerificationRequest,
     VerifySelection,
 )
+from app.models.workspace import InvestigationSummary, RepositoryOverview, TestCatalog
 from app.ranking.service import RankingService
 from app.services.indexer import Indexer
 from app.services.repository import RepositoryManager
+from app.services.workspace import WorkspaceService
 from app.verification.jobs import QueueFull, VerificationJobs
 from app.verification.service import VerificationService
-from fastapi import FastAPI, Path
+from fastapi import FastAPI, Path, Query
 from fastapi.responses import JSONResponse
 from redis.exceptions import RedisError
 
@@ -222,6 +224,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     def investigation_experiments(investigation_id: str):
         return graph.experiments(investigation_id)
+
+    workspace = WorkspaceService(settings, manager, graph)
+
+    @app.get("/api/v1/repositories", response_model=list[RepositoryOverview])
+    def list_repositories():
+        return workspace.repositories()
+
+    @app.get("/api/v1/repositories/{repository_id}/history", response_model=list[Commit])
+    def history(repository_id: RepositoryId):
+        return workspace.history(repository(repository_id))
+
+    @app.get("/api/v1/repositories/{repository_id}/tests", response_model=TestCatalog)
+    def test_catalog(
+        repository_id: RepositoryId, revision: str = Query(pattern=r"^[0-9a-fA-F]{7,64}$")
+    ):
+        return workspace.tests(repository(repository_id), revision)
+
+    @app.get(
+        "/api/v1/repositories/{repository_id}/investigations",
+        response_model=list[InvestigationSummary],
+    )
+    def list_investigations(repository_id: RepositoryId):
+        repository(repository_id)
+        return workspace.investigations(repository_id)
 
     return app
 

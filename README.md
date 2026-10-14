@@ -3,7 +3,7 @@
 > Don't just watch what your coding agent did. Prove which change broke your application.
 
 CodeWitness is an open-source regression investigation platform in development. This
-checkpoint includes **Phase 4**: actual Git history, revision-specific AST/diff analysis,
+checkpoint includes **Phase 5**, an interactive Next.js investigation dashboard, plus: actual Git history, revision-specific AST/diff analysis,
 real pytest coverage in explicitly trusted fixture snapshots, and graph-based suspect
 ranking plus repeated counterfactual verification behind typed FastAPI APIs. Ranking alone
 is not proof; experimental VERIFIED findings apply only within the tested conditions.
@@ -12,6 +12,17 @@ See [Phase 4 verification APIs, security boundary and actual Cypher](docs/phase4
 [real counterfactual example](docs/phase4-example.json),
 [Phase 3 coverage and ranking](docs/phase3.md),
 [recorded fixture results](docs/phase3-example.json), and [validation](docs/validation.md).
+
+## Run the interactive dashboard demo
+
+```bash
+./scripts/demo.sh
+```
+
+This starts real FalkorDB, FastAPI, a trusted regression fixture, and the dashboard.
+Select **Start investigation**, inspect the ranked suspects, then **Verify candidate**.
+See [Phase 5 setup, API mapping, and limitations](docs/phase5.md) for prerequisites,
+separate frontend/backend startup, browser tests, and screenshots.
 
 ## Start the foundation
 

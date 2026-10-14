@@ -24,3 +24,7 @@ dist/
 # IDE / OS
 .vscode/
 .DS_Store
+# Frontend checks
+*.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/

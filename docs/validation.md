@@ -119,3 +119,16 @@ verification experiments, frontend, or benchmark evaluation is implemented or cl
 
 No checkpoint commit was created: this workspace's `.git` is an empty, read-only directory,
 not a functioning Git repository.
+
+## Phase 5 dashboard validation
+
+- All **49 backend tests passed** against a disposable real FalkorDB engine, including the new repository/history/test-catalog discovery test and evidence source-bound checks. Existing Phase 1–4 behavior remains covered. One pre-existing FastAPI/httpx deprecation warning was emitted.
+- Strict frontend TypeScript check passed; the Next.js production build passed.
+- **11 frontend unit/component checks passed**: API errors and payloads, diff coordinates and execution highlighting, graph filters and actual-path matching, report rendering/export content, resource polling and stale-response isolation, and cancellation without fabricating completion.
+- The real Chromium smoke workflow passed against the production frontend, real FastAPI/FalkorDB, and a newly created trusted fixture. It checked investigation creation, two-suspect selection, observed filtering/path highlighting, eight recorded verification runs (**PASS/PASS → FAIL/FAIL → PASS/PASS → FAIL/FAIL**), actual log/command inspection, refresh recovery, JSON export, cancellation of a second live experiment, the experimental graph, and a 390px viewport without horizontal page overflow.
+- The frontend dependency install/audit reported **zero vulnerabilities** after upgrading Vitest to the patched release.
+- The build required execution outside the development sandbox because Node child-process output was empty under that sandbox. The regression/browser suites likewise require local sockets and subprocess execution. These are environment requirements, not stubbed test results.
+
+See [Phase 5 setup and complete response mapping](phase5.md), and screenshots of the real
+[workspace](screenshots/workspace.png), [evidence](screenshots/evidence.png),
+[verification](screenshots/verification.png), and [report](screenshots/report.png).

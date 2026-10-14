@@ -50,7 +50,7 @@ RETURN r.key,f.key,c.lines
 # The bounded induced subgraph returns the actual relationships supporting one suspect.
 EVIDENCE_NODES = """
 MATCH (n) WHERE n.key IN $ids
-RETURN n.key,labels(n),n.revision,n.path,n.qualified_name ORDER BY n.key
+RETURN n.key,labels(n),coalesce(n.revision,n.sha),n.path,n.qualified_name,n.start,n.end ORDER BY n.key
 """
 EVIDENCE_EDGES = """
 MATCH (a)-[r]->(b) WHERE a.key IN $ids AND b.key IN $ids

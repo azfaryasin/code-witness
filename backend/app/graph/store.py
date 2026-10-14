@@ -249,7 +249,15 @@ class GraphStore:
         params = {"ids": suspect.evidence_ids}
         return EvidenceGraph(
             nodes=[
-                EvidenceNode(id=r[0], labels=r[1], revision=r[2], path=r[3], function=r[4])
+                EvidenceNode(
+                    id=r[0],
+                    labels=r[1],
+                    revision=r[2],
+                    path=r[3],
+                    function=r[4],
+                    start=r[5],
+                    end=r[6],
+                )
                 for r in self.query(EVIDENCE_NODES, params)
             ],
             edges=[
@@ -362,7 +370,15 @@ class GraphStore:
 
         return EvidenceGraph(
             nodes=[
-                EvidenceNode(id=r[0], labels=r[1], revision=r[2], path=r[3], function=r[4])
+                EvidenceNode(
+                    id=r[0],
+                    labels=r[1],
+                    revision=r[2],
+                    path=r[3],
+                    function=r[4],
+                    start=r[5],
+                    end=r[6],
+                )
                 for r in self.query(EVIDENCE_NODES, {"ids": ids})
             ],
             edges=[
