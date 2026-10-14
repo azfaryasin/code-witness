@@ -1,3 +1,5 @@
+import logging
+from contextlib import asynccontextmanager
 from threading import Lock
 from typing import Annotated
 
@@ -22,9 +24,17 @@ from app.models.evidence import (
     InvestigationRequest,
     Suspect,
 )
+from app.models.verification import (
+    Experiment,
+    VerificationReport,
+    VerificationRequest,
+    VerifySelection,
+)
 from app.ranking.service import RankingService
 from app.services.indexer import Indexer
 from app.services.repository import RepositoryManager
+from app.verification.jobs import QueueFull, VerificationJobs
+from app.verification.service import VerificationService
 from fastapi import FastAPI, Path
 from fastapi.responses import JSONResponse
 from redis.exceptions import RedisError
@@ -34,7 +44,22 @@ RepositoryId = Annotated[str, Path(pattern=r"^[0-9a-f]{64}$")]
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
+
+    @asynccontextmanager
+    async def lifespan(app):
+        try:
+            jobs.recover()
+        except RedisError:
+            logging.getLogger(__name__).warning(
+                "Graph unavailable at startup; experiment recovery deferred"
+            )
+        try:
+            yield
+        finally:
+            jobs.close()
+
     app = FastAPI(
+        lifespan=lifespan,
         title="CodeWitness",
         version="0.1.0",
         description="Revision-aware coverage and evidence-tier suspect ranking",
@@ -128,6 +153,75 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     def suspect_evidence(investigation_id: str, suspect_id: str):
         return graph.evidence(investigation_id, suspect_id)
+
+    verification = VerificationService(settings, manager, graph, coverage)
+    jobs = VerificationJobs(verification)
+
+    @app.exception_handler(QueueFull)
+    async def queue_full(_, exc):
+        return JSONResponse(status_code=429, content={"detail": str(exc)})
+
+    @app.post("/api/v1/experiments", response_model=Experiment, status_code=202)
+    def start_experiment(request: VerificationRequest):
+        return jobs.submit(request)
+
+    @app.post(
+        "/api/v1/investigations/{investigation_id}/verify",
+        response_model=Experiment,
+        status_code=202,
+    )
+    def verify_selected(investigation_id: str, request: VerifySelection):
+        investigation = graph.investigation(investigation_id)
+        selected = next(
+            (
+                s
+                for s in investigation.suspects
+                if request.suspect_id is None or s.id == request.suspect_id
+            ),
+            None,
+        )
+        if selected is None:
+            raise InputError("No matching ranked suspect")
+        return jobs.submit(
+            VerificationRequest(
+                repository_id=investigation.repository_id,
+                good=investigation.good,
+                bad=investigation.bad,
+                test_id=investigation.test_id,
+                investigation_id=investigation_id,
+                candidate_change_id=selected.change_id,
+                **request.model_dump(exclude={"suspect_id"}),
+                suspect_id=selected.id,
+            )
+        )
+
+    @app.get("/api/v1/experiments/{experiment_id}", response_model=Experiment)
+    def experiment_status(experiment_id: str):
+        return graph.experiment(experiment_id)
+
+    @app.post(
+        "/api/v1/experiments/{experiment_id}/cancel", response_model=Experiment, status_code=202
+    )
+    def cancel_experiment(experiment_id: str):
+        return jobs.cancel(experiment_id)
+
+    @app.get("/api/v1/experiments/{experiment_id}/report", response_model=VerificationReport)
+    def experiment_report(experiment_id: str):
+        return verification.report(experiment_id)
+
+    @app.get("/api/v1/experiments/{experiment_id}/logs", response_model=list[CoverageRun])
+    def experiment_logs(experiment_id: str):
+        return verification.report(experiment_id).runs
+
+    @app.get("/api/v1/experiments/{experiment_id}/graph", response_model=EvidenceGraph)
+    def experiment_graph(experiment_id: str):
+        return graph.experiment_graph(experiment_id)
+
+    @app.get(
+        "/api/v1/investigations/{investigation_id}/experiments", response_model=list[Experiment]
+    )
+    def investigation_experiments(investigation_id: str):
+        return graph.experiments(investigation_id)
 
     return app
 

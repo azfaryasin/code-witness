@@ -24,5 +24,10 @@ Phase 3 adds a trusted-fixture pytest worker, actual context-aware coverage, Tes
 and graph-based four-tier ranking. API code never imports or tests repository modules in its
 own process. Full contracts, queries, endpoints and limitations are in [phase3.md](phase3.md).
 
-Later phases: robust restricted execution containers, counterfactual verification,
-investigation state machine/events, frontend and evaluation.
+Phase 4 adds VerificationService, bounded background jobs, immutable Experiment records and
+PRODUCED edges tagged GOOD_BASELINE/BAD_BASELINE/REVERT/REAPPLY. A separate temporary Git clone
+holds intervention commits; experimental coverage uses its own repository namespace.
+Function-scoped patches preserve unrelated edits. Explicit whole-commit experiments are
+labeled as commit-level evidence. See [phase4.md](phase4.md) for exact commands and Cypher.
+
+Later phases: robust restricted execution containers, streamed progress, frontend and evaluation.

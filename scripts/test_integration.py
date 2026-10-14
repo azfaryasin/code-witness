@@ -19,6 +19,7 @@ def main():
     parser.add_argument(
         "--example-output", type=Path, help="Export a real unrelated-change fixture investigation"
     )
+    parser.add_argument("--phase4-output", type=Path, help="Export real counterfactual evidence")
     args = parser.parse_args()
     binaries = Path(redislite.__file__).parent / "bin"
     with socket.socket() as reservation:
@@ -66,8 +67,10 @@ def main():
                 }
                 if args.example_output:
                     env["CODEWITNESS_EXAMPLE_OUTPUT"] = str(args.example_output.resolve())
+                if args.phase4_output:
+                    env["CODEWITNESS_PHASE4_OUTPUT"] = str(args.phase4_output.resolve())
                 return subprocess.run(
-                    [sys.executable, "-m", "pytest", "-q"], env=env, timeout=120
+                    [sys.executable, "-m", "pytest", "-q"], env=env, timeout=300
                 ).returncode
             finally:
                 process.terminate()

@@ -54,5 +54,5 @@ RETURN n.key,labels(n),n.revision,n.path,n.qualified_name ORDER BY n.key
 """
 EVIDENCE_EDGES = """
 MATCH (a)-[r]->(b) WHERE a.key IN $ids AND b.key IN $ids
-RETURN a.key,b.key,type(r) ORDER BY a.key,b.key,type(r)
+RETURN a.key,b.key,type(r),r.role ORDER BY a.key,b.key,type(r)
 """

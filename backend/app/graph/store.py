@@ -253,7 +253,120 @@ class GraphStore:
                 for r in self.query(EVIDENCE_NODES, params)
             ],
             edges=[
-                EvidenceEdge(source=r[0], target=r[1], relationship=r[2])
+                EvidenceEdge(source=r[0], target=r[1], relationship=r[2], role=r[3])
                 for r in self.query(EVIDENCE_EDGES, params)
+            ],
+        )
+
+    def save_experiment(self, experiment):
+        from app.core.errors import InputError
+        from app.models.verification import Experiment
+
+        existing = self.query(
+            "MATCH (e:Experiment {key:$id}) RETURN e.payload,e.finalized", {"id": experiment.id}
+        )
+        if existing and existing[0][1]:
+            if Experiment.model_validate_json(existing[0][0]) != experiment:
+                raise InputError("Finalized experiment history is immutable")
+            return
+        draft = (
+            experiment.model_copy(update={"state": "RUNNING", "status": None})
+            if experiment.state == "FINISHED"
+            else experiment
+        )
+        written = self.query(
+            "MATCH (c:Change {key:$change}),(i:Investigation {key:$investigation}) "
+            "MERGE (e:Experiment {key:$id}) WITH e,c,i WHERE coalesce(e.finalized,false)=false "
+            "MERGE (e)-[:EVALUATES]->(c) "
+            "MERGE (i)-[:HAS_EXPERIMENT]->(e) SET e.payload=$payload,e.finalized=$finalized,"
+            "e.state=$state,e.status=$status,e.suspect_id=$suspect RETURN e.key",
+            {
+                "id": experiment.id,
+                "change": experiment.request.candidate_change_id,
+                "investigation": experiment.request.investigation_id,
+                "payload": draft.model_dump_json(),
+                "finalized": False,
+                "state": draft.state,
+                "status": draft.status or "",
+                "suspect": experiment.candidate.id,
+            },
+        )
+        if not written:
+            raise InputError("Experiment is immutable or its provenance is missing")
+        for role, ids in [
+            ("GOOD_BASELINE", experiment.good_runs),
+            ("BAD_BASELINE", experiment.bad_runs),
+            ("REVERT", experiment.revert_runs),
+            ("REAPPLY", experiment.reapply_runs),
+        ]:
+            for run_id in ids:
+                self.query(
+                    "MATCH (e:Experiment {key:$id}),(r:TestRun {key:$run}) "
+                    "MERGE (e)-[:PRODUCED {role:$role}]->(r)",
+                    {"id": experiment.id, "run": run_id, "role": role},
+                )
+
+        self.query(
+            "MATCH (e:Experiment {key:$id}) WHERE e.finalized=false "
+            "SET e.finalized=$finalized,e.payload=$payload,e.state=$state,e.status=$status",
+            {
+                "id": experiment.id,
+                "finalized": experiment.state == "FINISHED",
+                "payload": experiment.model_dump_json(),
+                "state": experiment.state,
+                "status": experiment.status or "",
+            },
+        )
+
+    def experiment(self, experiment_id):
+        from app.models.verification import Experiment
+
+        rows = self.query("MATCH (e:Experiment {key:$id}) RETURN e.payload", {"id": experiment_id})
+        if not rows:
+            raise MissingError("Experiment not found")
+        return Experiment.model_validate_json(rows[0][0])
+
+    def experiments(self, investigation_id):
+        from app.models.verification import Experiment
+
+        self.investigation(investigation_id)
+        return [
+            Experiment.model_validate_json(row[0])
+            for row in self.query(
+                "MATCH (:Investigation {key:$id})-[:HAS_EXPERIMENT]->(e:Experiment) "
+                "RETURN e.payload ORDER BY e.key LIMIT 1000",
+                {"id": investigation_id},
+            )
+        ]
+
+    def experiment_graph(self, experiment_id):
+        from app.models.evidence import EvidenceEdge, EvidenceGraph, EvidenceNode
+
+        e = self.experiment(experiment_id)
+        ids = [
+            e.id,
+            e.request.investigation_id,
+            *e.candidate.evidence_ids,
+            *e.good_runs,
+            *e.bad_runs,
+            *e.revert_runs,
+            *e.reapply_runs,
+        ]
+        rows = self.query(
+            "MATCH (e:Experiment {key:$id})-[:PRODUCED]->(r:TestRun)-[]->(n) "
+            "RETURN DISTINCT n.key LIMIT 1000",
+            {"id": e.id},
+        )
+        ids.extend(r[0] for r in rows)
+        from app.graph.evidence_queries import EVIDENCE_EDGES, EVIDENCE_NODES
+
+        return EvidenceGraph(
+            nodes=[
+                EvidenceNode(id=r[0], labels=r[1], revision=r[2], path=r[3], function=r[4])
+                for r in self.query(EVIDENCE_NODES, {"ids": ids})
+            ],
+            edges=[
+                EvidenceEdge(source=r[0], target=r[1], relationship=r[2], role=r[3])
+                for r in self.query(EVIDENCE_EDGES, {"ids": ids})
             ],
         )

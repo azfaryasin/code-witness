@@ -40,6 +40,7 @@ class CoverageRun(BaseModel):
     started_at: str
     timeout_seconds: int
     environment: dict[str, str]
+    failure_signatures: list[str] = Field(default_factory=list)
     files: dict[str, FileCoverage] = Field(default_factory=dict)
     functions: list[FunctionCoverage] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
@@ -103,6 +104,7 @@ class EvidenceEdge(BaseModel):
     source: str
     target: str
     relationship: str
+    role: str | None = None
 
 
 class EvidenceGraph(BaseModel):

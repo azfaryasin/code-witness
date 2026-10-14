@@ -113,7 +113,9 @@ class CoverageService:
                 sources[path] = content
         return sources
 
-    def run(self, repo: Repository, revision: str, test_id: str, timeout_seconds=30) -> CoverageRun:
+    def run(
+        self, repo: Repository, revision: str, test_id: str, timeout_seconds=30, cancel=None
+    ) -> CoverageRun:
         self.authorize(repo)
         test_path = validate_test_id(test_id)
         revision = self.manager.resolve(repo, revision)
@@ -152,6 +154,7 @@ class CoverageService:
             started = datetime.now(timezone.utc).isoformat()
             clock = time.monotonic()
             timed_out = False
+            cancelled = False
             with (
                 (artifacts / "stdout").open("wb") as stdout,
                 (artifacts / "stderr").open("wb") as stderr,
@@ -160,7 +163,18 @@ class CoverageService:
                     command, cwd=root, env=env, stdout=stdout, stderr=stderr, start_new_session=True
                 )
                 try:
-                    process.wait(timeout=timeout_seconds)
+                    while process.poll() is None:
+                        if cancel is not None and cancel.is_set():
+                            cancelled = True
+                            break
+                        remaining = timeout_seconds - (time.monotonic() - clock)
+                        if remaining <= 0:
+                            timed_out = True
+                            break
+                        try:
+                            process.wait(timeout=min(0.1, remaining))
+                        except subprocess.TimeoutExpired:
+                            pass
                 except subprocess.TimeoutExpired:
                     timed_out = True
                 finally:
@@ -193,8 +207,20 @@ class CoverageService:
             if (artifacts / "pytest-command.json").exists():
                 pytest_command = json.loads((artifacts / "pytest-command.json").read_text())
             outcome = "ERROR"
+            failures = []
             try:
                 cases = ET.parse(artifacts / "junit.xml").getroot().findall(".//testcase")
+                for case in cases:
+                    for failure in case.findall("failure"):
+                        signature = json.dumps(
+                            [
+                                case.get("classname"),
+                                case.get("name"),
+                                failure.get("type"),
+                                (failure.get("message") or "").replace(str(checkout), "<checkout>"),
+                            ]
+                        )
+                        failures.append(sha256(signature.encode()).hexdigest())
                 if (
                     cases
                     and process.returncode == 0
@@ -205,8 +231,10 @@ class CoverageService:
                     outcome = "FAILED"
             except (OSError, ET.ParseError):
                 warnings.append("No readable pytest JUnit outcome report")
-            if timed_out:
+            if timed_out or cancelled:
                 outcome = "TIMEOUT"
+            if cancelled:
+                warnings.append("Execution cancelled by operator")
             run = CoverageRun(
                 id=uuid4().hex,
                 repository_id=repo.id,
@@ -226,6 +254,7 @@ class CoverageService:
                 timeout_seconds=timeout_seconds,
                 environment=environment,
                 warnings=warnings,
+                failure_signatures=sorted(failures),
             )
             try:
                 changed = any(

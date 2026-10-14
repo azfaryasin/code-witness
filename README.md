@@ -3,11 +3,14 @@
 > Don't just watch what your coding agent did. Prove which change broke your application.
 
 CodeWitness is an open-source regression investigation platform in development. This
-checkpoint includes **Phase 3**: actual Git history, revision-specific AST/diff analysis,
+checkpoint includes **Phase 4**: actual Git history, revision-specific AST/diff analysis,
 real pytest coverage in explicitly trusted fixture snapshots, and graph-based suspect
-ranking behind typed FastAPI APIs. Suspects are evidence rankings, **not verified causes**.
+ranking plus repeated counterfactual verification behind typed FastAPI APIs. Ranking alone
+is not proof; experimental VERIFIED findings apply only within the tested conditions.
 
-See [Phase 3 usage, security boundary, algorithms and actual Cypher](docs/phase3.md),
+See [Phase 4 verification APIs, security boundary and actual Cypher](docs/phase4.md),
+[real counterfactual example](docs/phase4-example.json),
+[Phase 3 coverage and ranking](docs/phase3.md),
 [recorded fixture results](docs/phase3-example.json), and [validation](docs/validation.md).
 
 ## Start the foundation
@@ -167,16 +170,32 @@ are not a multi-query transaction: interrupted imports can leave partial evidenc
 successful ranges receive a completion marker. Retries are idempotent. Multi-process writers
 and malicious concurrent filesystem mutation are outside this checkpoint's guarantees.
 
+## Experimental verification
+
+After a Phase 3 investigation, start background verification of its top-ranked suspect:
+
+```text
+POST /api/v1/investigations/{id}/verify
+{"repeats": 2, "reapply": true}
+
+GET /api/v1/experiments/{returned-id}
+GET /api/v1/experiments/{returned-id}/report
+```
+
+The report separates original ranking evidence from repeated baselines, candidate removal
+and reapplication. Verification uses disposable clones, explicit function/commit scope,
+immutable finalized FalkorDB history and the existing separate pytest worker. One job runs
+and one can queue; cancellation and restart error recovery are supported. Execution remains
+restricted to trusted fixtures. See [Phase 4](docs/phase4.md) for all endpoints and limitations.
+
 ## Remaining phases
 
-Phase 3's trusted fixture pipeline is implemented and exercised against real FalkorDB.
-Historical source correspondence deliberately requires whole-file byte identity; improved
-rename/cross-file analysis remains future work.
+Phase 4's trusted-fixture verification is implemented and tested against real FalkorDB.
+Robust untrusted-code containers, richer source isolation and cross-file analysis remain
+future work. No frontend was added in this phase.
 
-1. Phase 4: restricted execution containers, repeated baseline checks and counterfactual
-   experiments with explicit attribution criteria.
-2. Phase 5: Next.js/React Flow workspace, background jobs and streamed progress.
-3. Phase 6: full benchmark suite, baseline comparisons, metrics and demo polish.
+1. Phase 5: Next.js/React Flow workspace and streamed progress.
+2. Phase 6: full benchmark suite, baseline comparisons, metrics and demo polish.
 
-There is no frontend or counterfactual verification yet. No AI key is needed, and no benchmark
-accuracy or verified cause is claimed. See [Phase 3 limitations](docs/phase3.md#remaining-work).
+No AI key is needed. VERIFIED denotes experimental evidence within the tested conditions,
+not universal causation. See [Phase 4 limitations](docs/phase4.md#remaining-limitations).

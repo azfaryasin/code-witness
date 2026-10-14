@@ -1,4 +1,48 @@
-# Phase 3 validation — 2026-10-15
+# Phase 4 validation — 2026-10-15
+
+Final executed results, Python 3.14.7 with real FalkorDBLite 0.10.0:
+
+| Check | Result |
+| --- | --- |
+| `.venv/bin/python scripts/test_integration.py --phase4-output docs/phase4-example.json` | **48 passed, 0 failed, 0 skipped**, 52.54 seconds |
+| `.venv/bin/ruff check backend worker scripts` | Passed |
+| `.venv/bin/ruff format --check backend worker scripts` | 26 files formatted |
+| `.venv/bin/python -m compileall -q backend/app worker` | Passed |
+| `uv sync --frozen --offline --group integration` | 32 packages checked |
+
+No type checker is configured. One unsuppressed upstream Starlette/httpx deprecation warning
+remains. All 36 previous tests pass; the 12 additional cases exercise isolated verification,
+unrelated-change rejection, shared commits, omitted reapplication, invalid inputs, real Git
+conflicts, unsupported isolation, inconsistent/flaky baselines, background APIs, queue bounds,
+cancellation, cleanup, immutable history, explicit commit scope and restart ERROR recovery.
+
+Actual experiment: `1153a0d609a243e89a710391ce76bd04`, final status **VERIFIED**.
+
+| Stage | Actual revision | Repeated outcomes / exit codes |
+| --- | --- | --- |
+| Good baseline | `66908eb0ad7482d86a89586d83c4bb2707309bde` | PASS 0, PASS 0 |
+| Bad baseline | `789579b8e6d7fad9fb9080e3605e24404f1376b2` | FAIL 1, FAIL 1 |
+| Isolated removal | `d9812723583046cabf1910adcda73d949c4b1732` | PASS 0, PASS 0 |
+| Reapplication | `b4e4f2e00d4583ace21965b3350601afc01689bc` | FAIL 1, FAIL 1 |
+
+The isolated patch changes only `auth.py::valid`; the unrelated function remains changed.
+The reapplied tree exactly matches the bad tree. Commands, logs, environment, signatures,
+patch/hash and graph evidence are preserved in [phase4-example.json](phase4-example.json).
+[Phase 4 documentation](phase4.md) shows actual Cypher and reproduction instructions.
+
+Changed implementation areas: verification models/service/patch isolation/job scheduler;
+FastAPI verification endpoints; coverage cancellation and failure signatures; FalkorDB
+experiment persistence and graph role evidence; integration harness and verification tests.
+README, architecture, validation and Phase 4 documentation/export complete the handoff.
+
+Unresolved: trusted-fixture-only execution (no robust host filesystem/network sandbox),
+conservative patch support, single-process jobs, possible crash leftovers, no frontend,
+no benchmark accuracy study, no Docker Compose or Python 3.12 validation. Finite repetitions
+and matching recorded environments do not establish universal or unique causation.
+
+---
+
+## Earlier Phase 3 validation — 2026-10-15
 
 Executed in this workspace on Python 3.14.7, using the locked dependencies:
 
