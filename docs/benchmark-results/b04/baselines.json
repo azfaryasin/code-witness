@@ -1,0 +1,306 @@
+[
+  {
+    "id": "c1a99003ee2b445dab675717181570b9",
+    "repository_id": "b83faf460e75aa5254ed9df1a72b175a70e95d70e4fc8c1427d56c5c6bad15c3",
+    "revision": "762c61ecc843fa641dafa1c9b517cbdaa4b7eb83",
+    "test_id": "test_case.py::test_result",
+    "test_key": "c08973b29c352cc37a409bbfd80415ad730a5f260e1a2af3612f59af745e93e6",
+    "outcome": "PASSED",
+    "coverage_status": "AVAILABLE",
+    "exit_code": 0,
+    "command": [
+      "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+      "-I",
+      "/home/azfaryasin/Code/Code-Witness/worker/pytest_worker.py",
+      "/tmp/codewitness-run-qr5nul8_/checkout",
+      "/tmp/codewitness-run-qr5nul8_/artifacts",
+      "test_case.py::test_result",
+      "3"
+    ],
+    "pytest_command": [
+      "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-p",
+      "pytest_cov",
+      "-c",
+      "/tmp/codewitness-run-qr5nul8_/artifacts/pytest.ini",
+      "--rootdir=/tmp/codewitness-run-qr5nul8_/checkout",
+      "--confcutdir=/tmp/codewitness-run-qr5nul8_/checkout",
+      "--override-ini=addopts=",
+      "--cov=.",
+      "--cov-config=/tmp/codewitness-run-qr5nul8_/artifacts/coverage.ini",
+      "--cov-context=test",
+      "--cov-report=json:/tmp/codewitness-run-qr5nul8_/artifacts/coverage.json",
+      "--junitxml=/tmp/codewitness-run-qr5nul8_/artifacts/junit.xml",
+      "-q",
+      "--",
+      "test_case.py::test_result"
+    ],
+    "cwd": "/tmp/codewitness-run-qr5nul8_/checkout",
+    "stdout": ".                                                                        [100%]\n=============================== warnings summary ===============================\ntest_case.py::test_result\n  /home/azfaryasin/Code/Code-Witness/.venv/lib/python3.14/site-packages/coverage/control.py:803: CoverageWarning: Dynamic contexts aren't supported with core=sysmon; context data may be incomplete (no-sysmon-context); see https://coverage.readthedocs.io/en/7.16.2/messages.html#warning-no-sysmon-context\n    self._warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.7-final-0 ________________\n\nCoverage JSON written to file /tmp/codewitness-run-qr5nul8_/artifacts/coverage.json\n1 passed, 1 warning in 0.02s\n",
+    "stderr": "",
+    "duration_seconds": 0.33270696699992186,
+    "started_at": "2026-10-15T13:14:51.222207+00:00",
+    "timeout_seconds": 3,
+    "environment": {
+      "isolation": "trusted-fixture-process-only",
+      "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
+      "platform": "Linux-7.2.8-1-cachyos-x86_64-with-glibc2.44",
+      "network": "not isolated",
+      "pytest": "9.1.1",
+      "pytest-cov": "7.1.0",
+      "coverage": "7.16.2",
+      "env.PATH": "/bin:/usr/bin",
+      "env.HOME": "/tmp/codewitness-run-qr5nul8_",
+      "env.TMPDIR": "/tmp/codewitness-run-qr5nul8_",
+      "env.PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "env.PYTHONDONTWRITEBYTECODE": "1",
+      "env.COVERAGE_FILE": "/tmp/codewitness-run-qr5nul8_/artifacts/.coverage",
+      "env.LANG": "C.UTF-8",
+      "worker_sha256": "f34c55b214f5c1695683231b8f4eec9b33b66bdda7cfed653408a4e339b83403",
+      "coverage_config": "[run]\nbranch = False\n[json]\nshow_contexts = True\n",
+      "pytest_config": "[pytest]\n",
+      "snapshot": "Committed blobs only; no Git metadata, symlinks, or submodules",
+      "limits": "1 GiB address space; 8 MiB per output file; CPU timeout+1 seconds"
+    },
+    "failure_signatures": [],
+    "files": {
+      "calc.py": {
+        "executed_lines": [
+          1,
+          2,
+          4,
+          6,
+          7
+        ],
+        "test_lines": [
+          2,
+          4,
+          7
+        ],
+        "contexts": {
+          "1": [
+            ""
+          ],
+          "6": [
+            ""
+          ],
+          "2": [
+            "test_case.py::test_result|run"
+          ],
+          "4": [
+            "test_case.py::test_result|run"
+          ],
+          "7": [
+            "test_case.py::test_result|run"
+          ]
+        }
+      },
+      "test_case.py": {
+        "executed_lines": [
+          1,
+          2,
+          3
+        ],
+        "test_lines": [
+          3
+        ],
+        "contexts": {
+          "1": [
+            ""
+          ],
+          "2": [
+            ""
+          ],
+          "3": [
+            "test_case.py::test_result|run"
+          ]
+        }
+      }
+    },
+    "functions": [
+      {
+        "function_id": "2ac13e2b4a8f11f04eece204335fb3d3256f92162c7f3c4885f868b709b04a07",
+        "path": "calc.py",
+        "function": "branch",
+        "lines": [
+          2,
+          4
+        ]
+      },
+      {
+        "function_id": "f97bc7781720dba5b83b96b674bdfc261c60a89cab85cf0bd6259d26bf40261f",
+        "path": "calc.py",
+        "function": "offset",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "function_id": "dc0838c6c2c84764d8147bbb39015663d559c9c618bbbf33e68a3c9a52d8164f",
+        "path": "test_case.py",
+        "function": "test_result",
+        "lines": [
+          3
+        ]
+      }
+    ],
+    "warnings": [
+      "Trusted fixture process only; filesystem and network are not sandboxed."
+    ]
+  },
+  {
+    "id": "65efd17d40844c3da7c11e27bbe763c8",
+    "repository_id": "b83faf460e75aa5254ed9df1a72b175a70e95d70e4fc8c1427d56c5c6bad15c3",
+    "revision": "ca2d5103145a2be37d2423e9198f3e89c455ecf5",
+    "test_id": "test_case.py::test_result",
+    "test_key": "4b88f1c30f449f27d16f8485df428951d83c7aa8b812f7836ec2a66212c02d8c",
+    "outcome": "FAILED",
+    "coverage_status": "AVAILABLE",
+    "exit_code": 1,
+    "command": [
+      "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+      "-I",
+      "/home/azfaryasin/Code/Code-Witness/worker/pytest_worker.py",
+      "/tmp/codewitness-run-nhrpx4cu/checkout",
+      "/tmp/codewitness-run-nhrpx4cu/artifacts",
+      "test_case.py::test_result",
+      "3"
+    ],
+    "pytest_command": [
+      "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-p",
+      "pytest_cov",
+      "-c",
+      "/tmp/codewitness-run-nhrpx4cu/artifacts/pytest.ini",
+      "--rootdir=/tmp/codewitness-run-nhrpx4cu/checkout",
+      "--confcutdir=/tmp/codewitness-run-nhrpx4cu/checkout",
+      "--override-ini=addopts=",
+      "--cov=.",
+      "--cov-config=/tmp/codewitness-run-nhrpx4cu/artifacts/coverage.ini",
+      "--cov-context=test",
+      "--cov-report=json:/tmp/codewitness-run-nhrpx4cu/artifacts/coverage.json",
+      "--junitxml=/tmp/codewitness-run-nhrpx4cu/artifacts/junit.xml",
+      "-q",
+      "--",
+      "test_case.py::test_result"
+    ],
+    "cwd": "/tmp/codewitness-run-nhrpx4cu/checkout",
+    "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_result __________________________________\n\n    def test_result():\n>       assert branch(False) + offset() == 3\nE       assert (2 + 2) == 3\nE        +  where 2 = branch(False)\nE        +  and   2 = offset()\n\ntest_case.py:3: AssertionError\n=============================== warnings summary ===============================\ntest_case.py::test_result\n  /home/azfaryasin/Code/Code-Witness/.venv/lib/python3.14/site-packages/coverage/control.py:803: CoverageWarning: Dynamic contexts aren't supported with core=sysmon; context data may be incomplete (no-sysmon-context); see https://coverage.readthedocs.io/en/7.16.2/messages.html#warning-no-sysmon-context\n    self._warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.7-final-0 ________________\n\nCoverage JSON written to file /tmp/codewitness-run-nhrpx4cu/artifacts/coverage.json\n=========================== short test summary info ============================\nFAILED test_case.py::test_result - assert (2 + 2) == 3\n1 failed, 1 warning in 0.02s\n",
+    "stderr": "",
+    "duration_seconds": 0.36465773899999476,
+    "started_at": "2026-10-15T13:14:51.577976+00:00",
+    "timeout_seconds": 3,
+    "environment": {
+      "isolation": "trusted-fixture-process-only",
+      "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
+      "platform": "Linux-7.2.8-1-cachyos-x86_64-with-glibc2.44",
+      "network": "not isolated",
+      "pytest": "9.1.1",
+      "pytest-cov": "7.1.0",
+      "coverage": "7.16.2",
+      "env.PATH": "/bin:/usr/bin",
+      "env.HOME": "/tmp/codewitness-run-nhrpx4cu",
+      "env.TMPDIR": "/tmp/codewitness-run-nhrpx4cu",
+      "env.PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+      "env.PYTHONDONTWRITEBYTECODE": "1",
+      "env.COVERAGE_FILE": "/tmp/codewitness-run-nhrpx4cu/artifacts/.coverage",
+      "env.LANG": "C.UTF-8",
+      "worker_sha256": "f34c55b214f5c1695683231b8f4eec9b33b66bdda7cfed653408a4e339b83403",
+      "coverage_config": "[run]\nbranch = False\n[json]\nshow_contexts = True\n",
+      "pytest_config": "[pytest]\n",
+      "snapshot": "Committed blobs only; no Git metadata, symlinks, or submodules",
+      "limits": "1 GiB address space; 8 MiB per output file; CPU timeout+1 seconds"
+    },
+    "failure_signatures": [
+      "5da457d46bbac8b9289c8fdb328c3dca781efd755e2ebb6c2d172b0493f0a81b"
+    ],
+    "files": {
+      "calc.py": {
+        "executed_lines": [
+          1,
+          2,
+          4,
+          6,
+          7
+        ],
+        "test_lines": [
+          2,
+          4,
+          7
+        ],
+        "contexts": {
+          "1": [
+            ""
+          ],
+          "6": [
+            ""
+          ],
+          "2": [
+            "test_case.py::test_result|run"
+          ],
+          "4": [
+            "test_case.py::test_result|run"
+          ],
+          "7": [
+            "test_case.py::test_result|run"
+          ]
+        }
+      },
+      "test_case.py": {
+        "executed_lines": [
+          1,
+          2,
+          3
+        ],
+        "test_lines": [
+          3
+        ],
+        "contexts": {
+          "1": [
+            ""
+          ],
+          "2": [
+            ""
+          ],
+          "3": [
+            "test_case.py::test_result|run"
+          ]
+        }
+      }
+    },
+    "functions": [
+      {
+        "function_id": "ff876449b38cfea214b93b345ac2c0ae1f163d7171439d61edb1a9f0e5ef2943",
+        "path": "calc.py",
+        "function": "branch",
+        "lines": [
+          2,
+          4
+        ]
+      },
+      {
+        "function_id": "26e0c36b25fbb6b1febda212e098e9b9dadd5dcd05213816fa3239d23682bd1c",
+        "path": "calc.py",
+        "function": "offset",
+        "lines": [
+          7
+        ]
+      },
+      {
+        "function_id": "17c0df1f0ede37b7a4ccba46ba38e4cbc87c773b3d71898846d2bd4024217d5c",
+        "path": "test_case.py",
+        "function": "test_result",
+        "lines": [
+          3
+        ]
+      }
+    ],
+    "warnings": [
+      "Trusted fixture process only; filesystem and network are not sandboxed."
+    ]
+  }
+]

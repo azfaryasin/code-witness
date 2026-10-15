@@ -15,7 +15,7 @@ import {
   parseDiff,
   short,
 } from "@/lib/presentation";
-import { Badge, Empty } from "./primitives";
+import { Badge, Empty, Notice } from "./primitives";
 export function Evidence({
   graph,
   suspect,
@@ -65,6 +65,27 @@ export function Evidence({
       };
     });
   }, [graph, suspect]);
+  const missing = suspect.paths.some((p) =>
+    p.relationships.some(
+      (relationship, i) =>
+        !graph.edges.some(
+          (e) =>
+            e.source === p.nodes[i] &&
+            e.target === p.nodes[i + 1] &&
+            e.relationship === relationship,
+        ),
+    ),
+  );
+  if (!graph.nodes.length)
+    return (
+      <>
+        <Empty title="No evidence nodes available">
+          The backend returned an empty graph. No relationships have been
+          inferred to fill the gap.
+        </Empty>
+        <Diff suspect={suspect} />
+      </>
+    );
   const node = graph.nodes.find((n) => n.id === selected);
   const edge = edges.find((e) => `edge-${graph.edges.indexOf(e)}` === selected);
   return (
@@ -76,6 +97,12 @@ export function Evidence({
         </div>
         <Badge value={`${graph.nodes.length} nodes`} />
       </div>
+      {missing && (
+        <Notice>
+          The returned graph is incomplete for this suspect’s recorded paths.
+          Missing relationships are not drawn.
+        </Notice>
+      )}
       <div className="graph-filters">
         {["observed", "inferred", "git"].map((k) => (
           <label key={k}>

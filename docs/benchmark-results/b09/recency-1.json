@@ -1,0 +1,1971 @@
+{
+  "experiment": {
+    "id": "62465369cd8f4436ac46d75ac7bbc9ed",
+    "request": {
+      "repository_id": "8268ee9be274737167021aea3c8a77fc6b0939224109b08b0a3d5f0c82ccab06",
+      "good": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+      "bad": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+      "test_id": "test_case.py::test_result",
+      "candidate_change_id": "ecc7137f5ca10e61f413088e50458657114d72844cd8fa8eefb8c3b57287188a",
+      "investigation_id": "e752e25db53549cf866e48b7f1ff2b02",
+      "suspect_id": "636f108369a4235acdc40ee0c73ff1c8f54b5e258e7afdeb75aeda95a1ad0e6c",
+      "repeats": 2,
+      "timeout_seconds": 3,
+      "reapply": true,
+      "scope": "suspect"
+    },
+    "candidate": {
+      "id": "636f108369a4235acdc40ee0c73ff1c8f54b5e258e7afdeb75aeda95a1ad0e6c",
+      "change_id": "ecc7137f5ca10e61f413088e50458657114d72844cd8fa8eefb8c3b57287188a",
+      "commit": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+      "path": "extra.py",
+      "function": "archive",
+      "function_id": "a743c7c016c2275e497d457a6bd19d5dcbc48f8768008b5f9c442808b40a745f",
+      "changed_ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "old_ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "patch": "diff --git a/extra.py b/extra.py\nindex ed9e48c..7847624 100644\n--- a/extra.py\n+++ b/extra.py\n@@ -2 +2 @@ def archive():\n-    return 2\n+    return 3\n",
+      "tier": 4,
+      "graph_distance": null,
+      "covered_changed_lines": [],
+      "paths": [
+        {
+          "nodes": [
+            "059ca9d3fa71963a0451384e3af18ed303ee301b59ed7f31217a233e43bebf30",
+            "ecc7137f5ca10e61f413088e50458657114d72844cd8fa8eefb8c3b57287188a",
+            "a743c7c016c2275e497d457a6bd19d5dcbc48f8768008b5f9c442808b40a745f"
+          ],
+          "relationships": [
+            "CONTAINS",
+            "MODIFIES"
+          ],
+          "kind": "change"
+        },
+        {
+          "nodes": [
+            "44b6d20acc7f4627a060aebb198d9a27",
+            "6cf3308cc25d5f40c90dabdde19172a49ad3e4b37423842351c4047c206b5c3d"
+          ],
+          "relationships": [
+            "EXECUTES"
+          ],
+          "kind": "observed"
+        },
+        {
+          "nodes": [
+            "44b6d20acc7f4627a060aebb198d9a27",
+            "2023e41817320982e90740407bdb9bc7548241125e995569a266ee6eca8061a0"
+          ],
+          "relationships": [
+            "OBSERVED"
+          ],
+          "kind": "observed"
+        }
+      ],
+      "evidence_ids": [
+        "059ca9d3fa71963a0451384e3af18ed303ee301b59ed7f31217a233e43bebf30",
+        "2023e41817320982e90740407bdb9bc7548241125e995569a266ee6eca8061a0",
+        "44b6d20acc7f4627a060aebb198d9a27",
+        "6cf3308cc25d5f40c90dabdde19172a49ad3e4b37423842351c4047c206b5c3d",
+        "a743c7c016c2275e497d457a6bd19d5dcbc48f8768008b5f9c442808b40a745f",
+        "ecc7137f5ca10e61f413088e50458657114d72844cd8fa8eefb8c3b57287188a"
+      ],
+      "explanation": "Change lies in the revision range; no positive coverage or bounded dependency evidence was found.",
+      "warnings": []
+    },
+    "state": "FINISHED",
+    "status": "REJECTED",
+    "reason": "Clean candidate removal left the same failure reproducibly present; interaction effects may limit exclusion",
+    "created_at": "2026-10-15T13:15:43.232317+00:00",
+    "finished_at": "2026-10-15T13:15:45.499048+00:00",
+    "duration_seconds": 2.264680942000041,
+    "cancel_requested": false,
+    "patch": "--- a/extra.py\n+++ b/extra.py\n@@ -2 +2 @@ def archive():\n-    return 2\n+    return 3\n",
+    "patch_sha256": "2e7e74658d07c78161e53b0cc5e87ca5bb22c271d1c75f3226db828ce2b5e548",
+    "scope": "Function extra.py::archive; selected complete hunks only",
+    "good_runs": [
+      "1d9746a261cf4ff3a0b3ae6a165dd097",
+      "d374318e715143cab4758d616e1fc3c8"
+    ],
+    "bad_runs": [
+      "43b0c344986f4baba2b2a8007359b9da",
+      "89024281b2934a889332fd826a9c9b8a"
+    ],
+    "revert_runs": [
+      "7304effd144f49e8ab45f935ffad0e78",
+      "84d1dadc01674561aac26dd83e1f2d6b"
+    ],
+    "reapply_runs": [],
+    "reverted_revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+    "reapplied_revision": null,
+    "bad_tree": "1a129a67243d9abca5439d28f5275b1cdb5a3a7c",
+    "reverted_tree": "c7f2afd341df71424271851bcf41b0c8a2e39bcc",
+    "reapplied_tree": null,
+    "workspace": "/tmp/codewitness-experiment-ydw536j_/repository",
+    "workspace_repository_id": "3bc9d00a8752890970aee47d710b6316e75afbc10c61bfbe430b082361b5e208",
+    "git_actions": [
+      {
+        "cwd": "/tmp/codewitness-experiment-ydw536j_",
+        "argv": [
+          "git",
+          "-c",
+          "safe.directory=/tmp/codewitness-experiment-ydw536j_",
+          "-c",
+          "core.hooksPath=/dev/null",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "protocol.allow=never",
+          "-c",
+          "commit.gpgsign=false",
+          "-c",
+          "user.name=CodeWitness Experiment",
+          "-c",
+          "user.email=experiment@example.invalid",
+          "-C",
+          "/tmp/codewitness-experiment-ydw536j_",
+          "-c",
+          "protocol.file.allow=always",
+          "clone",
+          "--local",
+          "--no-hardlinks",
+          "--no-checkout",
+          "--",
+          "/tmp/codewitness-blind-inputs-6p527695/b09",
+          "/tmp/codewitness-experiment-ydw536j_/repository"
+        ],
+        "stdout": "",
+        "stderr": "Cloning into '/tmp/codewitness-experiment-ydw536j_/repository'...\ndone.\n",
+        "exit_code": 0
+      },
+      {
+        "cwd": "/tmp/codewitness-experiment-ydw536j_/repository",
+        "argv": [
+          "git",
+          "-c",
+          "safe.directory=/tmp/codewitness-experiment-ydw536j_/repository",
+          "-c",
+          "core.hooksPath=/dev/null",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "protocol.allow=never",
+          "-c",
+          "commit.gpgsign=false",
+          "-c",
+          "user.name=CodeWitness Experiment",
+          "-c",
+          "user.email=experiment@example.invalid",
+          "-C",
+          "/tmp/codewitness-experiment-ydw536j_/repository",
+          "checkout",
+          "--detach",
+          "69a8cabe248a5f120c4bef085375e9f485c33cb6"
+        ],
+        "stdout": "",
+        "stderr": "HEAD is now at 69a8cab revision 3\n",
+        "exit_code": 0
+      },
+      {
+        "cwd": "/tmp/codewitness-experiment-ydw536j_/repository",
+        "argv": [
+          "git",
+          "-c",
+          "safe.directory=/tmp/codewitness-experiment-ydw536j_/repository",
+          "-c",
+          "core.hooksPath=/dev/null",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "protocol.allow=never",
+          "-c",
+          "commit.gpgsign=false",
+          "-c",
+          "user.name=CodeWitness Experiment",
+          "-c",
+          "user.email=experiment@example.invalid",
+          "-C",
+          "/tmp/codewitness-experiment-ydw536j_/repository",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "stdout": "1a129a67243d9abca5439d28f5275b1cdb5a3a7c\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      {
+        "cwd": "/tmp/codewitness-experiment-ydw536j_/repository",
+        "argv": [
+          "git",
+          "-c",
+          "safe.directory=/tmp/codewitness-experiment-ydw536j_/repository",
+          "-c",
+          "core.hooksPath=/dev/null",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "protocol.allow=never",
+          "-c",
+          "commit.gpgsign=false",
+          "-c",
+          "user.name=CodeWitness Experiment",
+          "-c",
+          "user.email=experiment@example.invalid",
+          "-C",
+          "/tmp/codewitness-experiment-ydw536j_/repository",
+          "apply",
+          "--check",
+          "--reverse",
+          "--unidiff-zero",
+          "--index",
+          "/tmp/codewitness-experiment-ydw536j_/candidate.patch"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "exit_code": 0
+      },
+      {
+        "cwd": "/tmp/codewitness-experiment-ydw536j_/repository",
+        "argv": [
+          "git",
+          "-c",
+          "safe.directory=/tmp/codewitness-experiment-ydw536j_/repository",
+          "-c",
+          "core.hooksPath=/dev/null",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "protocol.allow=never",
+          "-c",
+          "commit.gpgsign=false",
+          "-c",
+          "user.name=CodeWitness Experiment",
+          "-c",
+          "user.email=experiment@example.invalid",
+          "-C",
+          "/tmp/codewitness-experiment-ydw536j_/repository",
+          "apply",
+          "--reverse",
+          "--unidiff-zero",
+          "--index",
+          "/tmp/codewitness-experiment-ydw536j_/candidate.patch"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "exit_code": 0
+      },
+      {
+        "cwd": "/tmp/codewitness-experiment-ydw536j_/repository",
+        "argv": [
+          "git",
+          "-c",
+          "safe.directory=/tmp/codewitness-experiment-ydw536j_/repository",
+          "-c",
+          "core.hooksPath=/dev/null",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "protocol.allow=never",
+          "-c",
+          "commit.gpgsign=false",
+          "-c",
+          "user.name=CodeWitness Experiment",
+          "-c",
+          "user.email=experiment@example.invalid",
+          "-C",
+          "/tmp/codewitness-experiment-ydw536j_/repository",
+          "commit",
+          "-m",
+          "CodeWitness isolated removal"
+        ],
+        "stdout": "[detached HEAD 84feef7] CodeWitness isolated removal\n 1 file changed, 1 insertion(+), 1 deletion(-)\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      {
+        "cwd": "/tmp/codewitness-experiment-ydw536j_/repository",
+        "argv": [
+          "git",
+          "-c",
+          "safe.directory=/tmp/codewitness-experiment-ydw536j_/repository",
+          "-c",
+          "core.hooksPath=/dev/null",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "protocol.allow=never",
+          "-c",
+          "commit.gpgsign=false",
+          "-c",
+          "user.name=CodeWitness Experiment",
+          "-c",
+          "user.email=experiment@example.invalid",
+          "-C",
+          "/tmp/codewitness-experiment-ydw536j_/repository",
+          "rev-parse",
+          "HEAD"
+        ],
+        "stdout": "84feef76e5317cafc0b897136f1bf77c43af9dff\n",
+        "stderr": "",
+        "exit_code": 0
+      },
+      {
+        "cwd": "/tmp/codewitness-experiment-ydw536j_/repository",
+        "argv": [
+          "git",
+          "-c",
+          "safe.directory=/tmp/codewitness-experiment-ydw536j_/repository",
+          "-c",
+          "core.hooksPath=/dev/null",
+          "-c",
+          "core.fsmonitor=false",
+          "-c",
+          "protocol.allow=never",
+          "-c",
+          "commit.gpgsign=false",
+          "-c",
+          "user.name=CodeWitness Experiment",
+          "-c",
+          "user.email=experiment@example.invalid",
+          "-C",
+          "/tmp/codewitness-experiment-ydw536j_/repository",
+          "rev-parse",
+          "HEAD^{tree}"
+        ],
+        "stdout": "c7f2afd341df71424271851bcf41b0c8a2e39bcc\n",
+        "stderr": "",
+        "exit_code": 0
+      }
+    ],
+    "limitations": [
+      "Trusted fixtures only; worker filesystem and network are not sandboxed.",
+      "Finite repeated runs cannot rule out all flakiness or external state.",
+      "Results apply to this selected test and environment, not universal causation.",
+      "Interaction effects may prevent attribution to a unique cause."
+    ]
+  },
+  "runs": [
+    {
+      "id": "1d9746a261cf4ff3a0b3ae6a165dd097",
+      "repository_id": "8268ee9be274737167021aea3c8a77fc6b0939224109b08b0a3d5f0c82ccab06",
+      "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+      "test_id": "test_case.py::test_result",
+      "test_key": "38e16124d0721de36356f4bc4db3bc6a5365db0d8d82ebc9ce3884de79c649bb",
+      "outcome": "PASSED",
+      "coverage_status": "AVAILABLE",
+      "exit_code": 0,
+      "command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-I",
+        "/home/azfaryasin/Code/Code-Witness/worker/pytest_worker.py",
+        "/tmp/codewitness-run-bu3bphvn/checkout",
+        "/tmp/codewitness-run-bu3bphvn/artifacts",
+        "test_case.py::test_result",
+        "3"
+      ],
+      "pytest_command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_cov",
+        "-c",
+        "/tmp/codewitness-run-bu3bphvn/artifacts/pytest.ini",
+        "--rootdir=/tmp/codewitness-run-bu3bphvn/checkout",
+        "--confcutdir=/tmp/codewitness-run-bu3bphvn/checkout",
+        "--override-ini=addopts=",
+        "--cov=.",
+        "--cov-config=/tmp/codewitness-run-bu3bphvn/artifacts/coverage.ini",
+        "--cov-context=test",
+        "--cov-report=json:/tmp/codewitness-run-bu3bphvn/artifacts/coverage.json",
+        "--junitxml=/tmp/codewitness-run-bu3bphvn/artifacts/junit.xml",
+        "-q",
+        "--",
+        "test_case.py::test_result"
+      ],
+      "cwd": "/tmp/codewitness-run-bu3bphvn/checkout",
+      "stdout": ".                                                                        [100%]\n=============================== warnings summary ===============================\ntest_case.py::test_result\n  /home/azfaryasin/Code/Code-Witness/.venv/lib/python3.14/site-packages/coverage/control.py:803: CoverageWarning: Dynamic contexts aren't supported with core=sysmon; context data may be incomplete (no-sysmon-context); see https://coverage.readthedocs.io/en/7.16.2/messages.html#warning-no-sysmon-context\n    self._warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.7-final-0 ________________\n\nCoverage JSON written to file /tmp/codewitness-run-bu3bphvn/artifacts/coverage.json\n1 passed, 1 warning in 0.02s\n",
+      "stderr": "",
+      "duration_seconds": 0.33263730199996644,
+      "started_at": "2026-10-15T13:15:43.251074+00:00",
+      "timeout_seconds": 3,
+      "environment": {
+        "isolation": "trusted-fixture-process-only",
+        "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
+        "platform": "Linux-7.2.8-1-cachyos-x86_64-with-glibc2.44",
+        "network": "not isolated",
+        "pytest": "9.1.1",
+        "pytest-cov": "7.1.0",
+        "coverage": "7.16.2",
+        "env.PATH": "/bin:/usr/bin",
+        "env.HOME": "/tmp/codewitness-run-bu3bphvn",
+        "env.TMPDIR": "/tmp/codewitness-run-bu3bphvn",
+        "env.PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "env.PYTHONDONTWRITEBYTECODE": "1",
+        "env.COVERAGE_FILE": "/tmp/codewitness-run-bu3bphvn/artifacts/.coverage",
+        "env.LANG": "C.UTF-8",
+        "worker_sha256": "f34c55b214f5c1695683231b8f4eec9b33b66bdda7cfed653408a4e339b83403",
+        "coverage_config": "[run]\nbranch = False\n[json]\nshow_contexts = True\n",
+        "pytest_config": "[pytest]\n",
+        "snapshot": "Committed blobs only; no Git metadata, symlinks, or submodules",
+        "limits": "1 GiB address space; 8 MiB per output file; CPU timeout+1 seconds"
+      },
+      "failure_signatures": [],
+      "files": {
+        "calc.py": {
+          "executed_lines": [
+            1,
+            2
+          ],
+          "test_lines": [
+            2
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        },
+        "extra.py": {
+          "executed_lines": [],
+          "test_lines": [],
+          "contexts": {}
+        },
+        "test_case.py": {
+          "executed_lines": [
+            1,
+            2,
+            3
+          ],
+          "test_lines": [
+            3
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              ""
+            ],
+            "3": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        }
+      },
+      "functions": [
+        {
+          "function_id": "9cd62c844489cdb01907e6e501c7b664428dfc57e127d65395a757a6cc11638d",
+          "path": "calc.py",
+          "function": "measure",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "function_id": "9d8381e78a20a3cb673760218439ed955bfcb709ceae159f4aea07f616370ff6",
+          "path": "test_case.py",
+          "function": "test_result",
+          "lines": [
+            3
+          ]
+        }
+      ],
+      "warnings": [
+        "Trusted fixture process only; filesystem and network are not sandboxed."
+      ]
+    },
+    {
+      "id": "d374318e715143cab4758d616e1fc3c8",
+      "repository_id": "8268ee9be274737167021aea3c8a77fc6b0939224109b08b0a3d5f0c82ccab06",
+      "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+      "test_id": "test_case.py::test_result",
+      "test_key": "38e16124d0721de36356f4bc4db3bc6a5365db0d8d82ebc9ce3884de79c649bb",
+      "outcome": "PASSED",
+      "coverage_status": "AVAILABLE",
+      "exit_code": 0,
+      "command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-I",
+        "/home/azfaryasin/Code/Code-Witness/worker/pytest_worker.py",
+        "/tmp/codewitness-run-147jbrgy/checkout",
+        "/tmp/codewitness-run-147jbrgy/artifacts",
+        "test_case.py::test_result",
+        "3"
+      ],
+      "pytest_command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_cov",
+        "-c",
+        "/tmp/codewitness-run-147jbrgy/artifacts/pytest.ini",
+        "--rootdir=/tmp/codewitness-run-147jbrgy/checkout",
+        "--confcutdir=/tmp/codewitness-run-147jbrgy/checkout",
+        "--override-ini=addopts=",
+        "--cov=.",
+        "--cov-config=/tmp/codewitness-run-147jbrgy/artifacts/coverage.ini",
+        "--cov-context=test",
+        "--cov-report=json:/tmp/codewitness-run-147jbrgy/artifacts/coverage.json",
+        "--junitxml=/tmp/codewitness-run-147jbrgy/artifacts/junit.xml",
+        "-q",
+        "--",
+        "test_case.py::test_result"
+      ],
+      "cwd": "/tmp/codewitness-run-147jbrgy/checkout",
+      "stdout": ".                                                                        [100%]\n=============================== warnings summary ===============================\ntest_case.py::test_result\n  /home/azfaryasin/Code/Code-Witness/.venv/lib/python3.14/site-packages/coverage/control.py:803: CoverageWarning: Dynamic contexts aren't supported with core=sysmon; context data may be incomplete (no-sysmon-context); see https://coverage.readthedocs.io/en/7.16.2/messages.html#warning-no-sysmon-context\n    self._warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.7-final-0 ________________\n\nCoverage JSON written to file /tmp/codewitness-run-147jbrgy/artifacts/coverage.json\n1 passed, 1 warning in 0.02s\n",
+      "stderr": "",
+      "duration_seconds": 0.33302315999992516,
+      "started_at": "2026-10-15T13:15:43.611255+00:00",
+      "timeout_seconds": 3,
+      "environment": {
+        "isolation": "trusted-fixture-process-only",
+        "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
+        "platform": "Linux-7.2.8-1-cachyos-x86_64-with-glibc2.44",
+        "network": "not isolated",
+        "pytest": "9.1.1",
+        "pytest-cov": "7.1.0",
+        "coverage": "7.16.2",
+        "env.PATH": "/bin:/usr/bin",
+        "env.HOME": "/tmp/codewitness-run-147jbrgy",
+        "env.TMPDIR": "/tmp/codewitness-run-147jbrgy",
+        "env.PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "env.PYTHONDONTWRITEBYTECODE": "1",
+        "env.COVERAGE_FILE": "/tmp/codewitness-run-147jbrgy/artifacts/.coverage",
+        "env.LANG": "C.UTF-8",
+        "worker_sha256": "f34c55b214f5c1695683231b8f4eec9b33b66bdda7cfed653408a4e339b83403",
+        "coverage_config": "[run]\nbranch = False\n[json]\nshow_contexts = True\n",
+        "pytest_config": "[pytest]\n",
+        "snapshot": "Committed blobs only; no Git metadata, symlinks, or submodules",
+        "limits": "1 GiB address space; 8 MiB per output file; CPU timeout+1 seconds"
+      },
+      "failure_signatures": [],
+      "files": {
+        "calc.py": {
+          "executed_lines": [
+            1,
+            2
+          ],
+          "test_lines": [
+            2
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        },
+        "extra.py": {
+          "executed_lines": [],
+          "test_lines": [],
+          "contexts": {}
+        },
+        "test_case.py": {
+          "executed_lines": [
+            1,
+            2,
+            3
+          ],
+          "test_lines": [
+            3
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              ""
+            ],
+            "3": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        }
+      },
+      "functions": [
+        {
+          "function_id": "9cd62c844489cdb01907e6e501c7b664428dfc57e127d65395a757a6cc11638d",
+          "path": "calc.py",
+          "function": "measure",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "function_id": "9d8381e78a20a3cb673760218439ed955bfcb709ceae159f4aea07f616370ff6",
+          "path": "test_case.py",
+          "function": "test_result",
+          "lines": [
+            3
+          ]
+        }
+      ],
+      "warnings": [
+        "Trusted fixture process only; filesystem and network are not sandboxed."
+      ]
+    },
+    {
+      "id": "43b0c344986f4baba2b2a8007359b9da",
+      "repository_id": "8268ee9be274737167021aea3c8a77fc6b0939224109b08b0a3d5f0c82ccab06",
+      "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+      "test_id": "test_case.py::test_result",
+      "test_key": "6cf3308cc25d5f40c90dabdde19172a49ad3e4b37423842351c4047c206b5c3d",
+      "outcome": "FAILED",
+      "coverage_status": "AVAILABLE",
+      "exit_code": 1,
+      "command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-I",
+        "/home/azfaryasin/Code/Code-Witness/worker/pytest_worker.py",
+        "/tmp/codewitness-run-muhcj_iy/checkout",
+        "/tmp/codewitness-run-muhcj_iy/artifacts",
+        "test_case.py::test_result",
+        "3"
+      ],
+      "pytest_command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_cov",
+        "-c",
+        "/tmp/codewitness-run-muhcj_iy/artifacts/pytest.ini",
+        "--rootdir=/tmp/codewitness-run-muhcj_iy/checkout",
+        "--confcutdir=/tmp/codewitness-run-muhcj_iy/checkout",
+        "--override-ini=addopts=",
+        "--cov=.",
+        "--cov-config=/tmp/codewitness-run-muhcj_iy/artifacts/coverage.ini",
+        "--cov-context=test",
+        "--cov-report=json:/tmp/codewitness-run-muhcj_iy/artifacts/coverage.json",
+        "--junitxml=/tmp/codewitness-run-muhcj_iy/artifacts/junit.xml",
+        "-q",
+        "--",
+        "test_case.py::test_result"
+      ],
+      "cwd": "/tmp/codewitness-run-muhcj_iy/checkout",
+      "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_result __________________________________\n\n    def test_result():\n>       assert measure() == 5\nE       assert 6 == 5\nE        +  where 6 = measure()\n\ntest_case.py:3: AssertionError\n=============================== warnings summary ===============================\ntest_case.py::test_result\n  /home/azfaryasin/Code/Code-Witness/.venv/lib/python3.14/site-packages/coverage/control.py:803: CoverageWarning: Dynamic contexts aren't supported with core=sysmon; context data may be incomplete (no-sysmon-context); see https://coverage.readthedocs.io/en/7.16.2/messages.html#warning-no-sysmon-context\n    self._warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.7-final-0 ________________\n\nCoverage JSON written to file /tmp/codewitness-run-muhcj_iy/artifacts/coverage.json\n=========================== short test summary info ============================\nFAILED test_case.py::test_result - assert 6 == 5\n1 failed, 1 warning in 0.02s\n",
+      "stderr": "",
+      "duration_seconds": 0.3331849539999894,
+      "started_at": "2026-10-15T13:15:43.970616+00:00",
+      "timeout_seconds": 3,
+      "environment": {
+        "isolation": "trusted-fixture-process-only",
+        "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
+        "platform": "Linux-7.2.8-1-cachyos-x86_64-with-glibc2.44",
+        "network": "not isolated",
+        "pytest": "9.1.1",
+        "pytest-cov": "7.1.0",
+        "coverage": "7.16.2",
+        "env.PATH": "/bin:/usr/bin",
+        "env.HOME": "/tmp/codewitness-run-muhcj_iy",
+        "env.TMPDIR": "/tmp/codewitness-run-muhcj_iy",
+        "env.PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "env.PYTHONDONTWRITEBYTECODE": "1",
+        "env.COVERAGE_FILE": "/tmp/codewitness-run-muhcj_iy/artifacts/.coverage",
+        "env.LANG": "C.UTF-8",
+        "worker_sha256": "f34c55b214f5c1695683231b8f4eec9b33b66bdda7cfed653408a4e339b83403",
+        "coverage_config": "[run]\nbranch = False\n[json]\nshow_contexts = True\n",
+        "pytest_config": "[pytest]\n",
+        "snapshot": "Committed blobs only; no Git metadata, symlinks, or submodules",
+        "limits": "1 GiB address space; 8 MiB per output file; CPU timeout+1 seconds"
+      },
+      "failure_signatures": [
+        "1ce41c6f522e990d05e2d6da60e6ee4de924f4731eed4df2903aa4532822e74b"
+      ],
+      "files": {
+        "calc.py": {
+          "executed_lines": [
+            1,
+            2
+          ],
+          "test_lines": [
+            2
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        },
+        "extra.py": {
+          "executed_lines": [],
+          "test_lines": [],
+          "contexts": {}
+        },
+        "test_case.py": {
+          "executed_lines": [
+            1,
+            2,
+            3
+          ],
+          "test_lines": [
+            3
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              ""
+            ],
+            "3": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        }
+      },
+      "functions": [
+        {
+          "function_id": "2a462731dad069df4cb64978a59ce7c8eec8bf4ec394e4095ac0deb271ba0bdd",
+          "path": "calc.py",
+          "function": "measure",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "function_id": "8a76782be85a44b04968ddc94d210a75ccce553ae943cc827e77899462f9d562",
+          "path": "test_case.py",
+          "function": "test_result",
+          "lines": [
+            3
+          ]
+        }
+      ],
+      "warnings": [
+        "Trusted fixture process only; filesystem and network are not sandboxed."
+      ]
+    },
+    {
+      "id": "89024281b2934a889332fd826a9c9b8a",
+      "repository_id": "8268ee9be274737167021aea3c8a77fc6b0939224109b08b0a3d5f0c82ccab06",
+      "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+      "test_id": "test_case.py::test_result",
+      "test_key": "6cf3308cc25d5f40c90dabdde19172a49ad3e4b37423842351c4047c206b5c3d",
+      "outcome": "FAILED",
+      "coverage_status": "AVAILABLE",
+      "exit_code": 1,
+      "command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-I",
+        "/home/azfaryasin/Code/Code-Witness/worker/pytest_worker.py",
+        "/tmp/codewitness-run-pc8bc24p/checkout",
+        "/tmp/codewitness-run-pc8bc24p/artifacts",
+        "test_case.py::test_result",
+        "3"
+      ],
+      "pytest_command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_cov",
+        "-c",
+        "/tmp/codewitness-run-pc8bc24p/artifacts/pytest.ini",
+        "--rootdir=/tmp/codewitness-run-pc8bc24p/checkout",
+        "--confcutdir=/tmp/codewitness-run-pc8bc24p/checkout",
+        "--override-ini=addopts=",
+        "--cov=.",
+        "--cov-config=/tmp/codewitness-run-pc8bc24p/artifacts/coverage.ini",
+        "--cov-context=test",
+        "--cov-report=json:/tmp/codewitness-run-pc8bc24p/artifacts/coverage.json",
+        "--junitxml=/tmp/codewitness-run-pc8bc24p/artifacts/junit.xml",
+        "-q",
+        "--",
+        "test_case.py::test_result"
+      ],
+      "cwd": "/tmp/codewitness-run-pc8bc24p/checkout",
+      "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_result __________________________________\n\n    def test_result():\n>       assert measure() == 5\nE       assert 6 == 5\nE        +  where 6 = measure()\n\ntest_case.py:3: AssertionError\n=============================== warnings summary ===============================\ntest_case.py::test_result\n  /home/azfaryasin/Code/Code-Witness/.venv/lib/python3.14/site-packages/coverage/control.py:803: CoverageWarning: Dynamic contexts aren't supported with core=sysmon; context data may be incomplete (no-sysmon-context); see https://coverage.readthedocs.io/en/7.16.2/messages.html#warning-no-sysmon-context\n    self._warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.7-final-0 ________________\n\nCoverage JSON written to file /tmp/codewitness-run-pc8bc24p/artifacts/coverage.json\n=========================== short test summary info ============================\nFAILED test_case.py::test_result - assert 6 == 5\n1 failed, 1 warning in 0.02s\n",
+      "stderr": "",
+      "duration_seconds": 0.3654891649999854,
+      "started_at": "2026-10-15T13:15:44.333918+00:00",
+      "timeout_seconds": 3,
+      "environment": {
+        "isolation": "trusted-fixture-process-only",
+        "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
+        "platform": "Linux-7.2.8-1-cachyos-x86_64-with-glibc2.44",
+        "network": "not isolated",
+        "pytest": "9.1.1",
+        "pytest-cov": "7.1.0",
+        "coverage": "7.16.2",
+        "env.PATH": "/bin:/usr/bin",
+        "env.HOME": "/tmp/codewitness-run-pc8bc24p",
+        "env.TMPDIR": "/tmp/codewitness-run-pc8bc24p",
+        "env.PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "env.PYTHONDONTWRITEBYTECODE": "1",
+        "env.COVERAGE_FILE": "/tmp/codewitness-run-pc8bc24p/artifacts/.coverage",
+        "env.LANG": "C.UTF-8",
+        "worker_sha256": "f34c55b214f5c1695683231b8f4eec9b33b66bdda7cfed653408a4e339b83403",
+        "coverage_config": "[run]\nbranch = False\n[json]\nshow_contexts = True\n",
+        "pytest_config": "[pytest]\n",
+        "snapshot": "Committed blobs only; no Git metadata, symlinks, or submodules",
+        "limits": "1 GiB address space; 8 MiB per output file; CPU timeout+1 seconds"
+      },
+      "failure_signatures": [
+        "1ce41c6f522e990d05e2d6da60e6ee4de924f4731eed4df2903aa4532822e74b"
+      ],
+      "files": {
+        "calc.py": {
+          "executed_lines": [
+            1,
+            2
+          ],
+          "test_lines": [
+            2
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        },
+        "extra.py": {
+          "executed_lines": [],
+          "test_lines": [],
+          "contexts": {}
+        },
+        "test_case.py": {
+          "executed_lines": [
+            1,
+            2,
+            3
+          ],
+          "test_lines": [
+            3
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              ""
+            ],
+            "3": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        }
+      },
+      "functions": [
+        {
+          "function_id": "2a462731dad069df4cb64978a59ce7c8eec8bf4ec394e4095ac0deb271ba0bdd",
+          "path": "calc.py",
+          "function": "measure",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "function_id": "8a76782be85a44b04968ddc94d210a75ccce553ae943cc827e77899462f9d562",
+          "path": "test_case.py",
+          "function": "test_result",
+          "lines": [
+            3
+          ]
+        }
+      ],
+      "warnings": [
+        "Trusted fixture process only; filesystem and network are not sandboxed."
+      ]
+    },
+    {
+      "id": "7304effd144f49e8ab45f935ffad0e78",
+      "repository_id": "3bc9d00a8752890970aee47d710b6316e75afbc10c61bfbe430b082361b5e208",
+      "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+      "test_id": "test_case.py::test_result",
+      "test_key": "d3d50f7c74c190a109d56b9dd3c2e3fff14577a7323e129b2d542118900112d6",
+      "outcome": "FAILED",
+      "coverage_status": "AVAILABLE",
+      "exit_code": 1,
+      "command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-I",
+        "/home/azfaryasin/Code/Code-Witness/worker/pytest_worker.py",
+        "/tmp/codewitness-run-p01tibm2/checkout",
+        "/tmp/codewitness-run-p01tibm2/artifacts",
+        "test_case.py::test_result",
+        "3"
+      ],
+      "pytest_command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_cov",
+        "-c",
+        "/tmp/codewitness-run-p01tibm2/artifacts/pytest.ini",
+        "--rootdir=/tmp/codewitness-run-p01tibm2/checkout",
+        "--confcutdir=/tmp/codewitness-run-p01tibm2/checkout",
+        "--override-ini=addopts=",
+        "--cov=.",
+        "--cov-config=/tmp/codewitness-run-p01tibm2/artifacts/coverage.ini",
+        "--cov-context=test",
+        "--cov-report=json:/tmp/codewitness-run-p01tibm2/artifacts/coverage.json",
+        "--junitxml=/tmp/codewitness-run-p01tibm2/artifacts/junit.xml",
+        "-q",
+        "--",
+        "test_case.py::test_result"
+      ],
+      "cwd": "/tmp/codewitness-run-p01tibm2/checkout",
+      "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_result __________________________________\n\n    def test_result():\n>       assert measure() == 5\nE       assert 6 == 5\nE        +  where 6 = measure()\n\ntest_case.py:3: AssertionError\n=============================== warnings summary ===============================\ntest_case.py::test_result\n  /home/azfaryasin/Code/Code-Witness/.venv/lib/python3.14/site-packages/coverage/control.py:803: CoverageWarning: Dynamic contexts aren't supported with core=sysmon; context data may be incomplete (no-sysmon-context); see https://coverage.readthedocs.io/en/7.16.2/messages.html#warning-no-sysmon-context\n    self._warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.7-final-0 ________________\n\nCoverage JSON written to file /tmp/codewitness-run-p01tibm2/artifacts/coverage.json\n=========================== short test summary info ============================\nFAILED test_case.py::test_result - assert 6 == 5\n1 failed, 1 warning in 0.02s\n",
+      "stderr": "",
+      "duration_seconds": 0.33309247800002595,
+      "started_at": "2026-10-15T13:15:44.788665+00:00",
+      "timeout_seconds": 3,
+      "environment": {
+        "isolation": "trusted-fixture-process-only",
+        "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
+        "platform": "Linux-7.2.8-1-cachyos-x86_64-with-glibc2.44",
+        "network": "not isolated",
+        "pytest": "9.1.1",
+        "pytest-cov": "7.1.0",
+        "coverage": "7.16.2",
+        "env.PATH": "/bin:/usr/bin",
+        "env.HOME": "/tmp/codewitness-run-p01tibm2",
+        "env.TMPDIR": "/tmp/codewitness-run-p01tibm2",
+        "env.PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "env.PYTHONDONTWRITEBYTECODE": "1",
+        "env.COVERAGE_FILE": "/tmp/codewitness-run-p01tibm2/artifacts/.coverage",
+        "env.LANG": "C.UTF-8",
+        "worker_sha256": "f34c55b214f5c1695683231b8f4eec9b33b66bdda7cfed653408a4e339b83403",
+        "coverage_config": "[run]\nbranch = False\n[json]\nshow_contexts = True\n",
+        "pytest_config": "[pytest]\n",
+        "snapshot": "Committed blobs only; no Git metadata, symlinks, or submodules",
+        "limits": "1 GiB address space; 8 MiB per output file; CPU timeout+1 seconds"
+      },
+      "failure_signatures": [
+        "1ce41c6f522e990d05e2d6da60e6ee4de924f4731eed4df2903aa4532822e74b"
+      ],
+      "files": {
+        "calc.py": {
+          "executed_lines": [
+            1,
+            2
+          ],
+          "test_lines": [
+            2
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        },
+        "extra.py": {
+          "executed_lines": [],
+          "test_lines": [],
+          "contexts": {}
+        },
+        "test_case.py": {
+          "executed_lines": [
+            1,
+            2,
+            3
+          ],
+          "test_lines": [
+            3
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              ""
+            ],
+            "3": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        }
+      },
+      "functions": [
+        {
+          "function_id": "e4bebdee51b356ed7f642ae8d6b7423bf0f5f1adc5ee6e30c50041c24f710054",
+          "path": "calc.py",
+          "function": "measure",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "function_id": "76b4e2fb0dc71dc8455517b79ba61e6ed4a4a4c92736ddd4c19111e791918790",
+          "path": "test_case.py",
+          "function": "test_result",
+          "lines": [
+            3
+          ]
+        }
+      ],
+      "warnings": [
+        "Trusted fixture process only; filesystem and network are not sandboxed."
+      ]
+    },
+    {
+      "id": "84d1dadc01674561aac26dd83e1f2d6b",
+      "repository_id": "3bc9d00a8752890970aee47d710b6316e75afbc10c61bfbe430b082361b5e208",
+      "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+      "test_id": "test_case.py::test_result",
+      "test_key": "d3d50f7c74c190a109d56b9dd3c2e3fff14577a7323e129b2d542118900112d6",
+      "outcome": "FAILED",
+      "coverage_status": "AVAILABLE",
+      "exit_code": 1,
+      "command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-I",
+        "/home/azfaryasin/Code/Code-Witness/worker/pytest_worker.py",
+        "/tmp/codewitness-run-fmjjhwz8/checkout",
+        "/tmp/codewitness-run-fmjjhwz8/artifacts",
+        "test_case.py::test_result",
+        "3"
+      ],
+      "pytest_command": [
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-p",
+        "pytest_cov",
+        "-c",
+        "/tmp/codewitness-run-fmjjhwz8/artifacts/pytest.ini",
+        "--rootdir=/tmp/codewitness-run-fmjjhwz8/checkout",
+        "--confcutdir=/tmp/codewitness-run-fmjjhwz8/checkout",
+        "--override-ini=addopts=",
+        "--cov=.",
+        "--cov-config=/tmp/codewitness-run-fmjjhwz8/artifacts/coverage.ini",
+        "--cov-context=test",
+        "--cov-report=json:/tmp/codewitness-run-fmjjhwz8/artifacts/coverage.json",
+        "--junitxml=/tmp/codewitness-run-fmjjhwz8/artifacts/junit.xml",
+        "-q",
+        "--",
+        "test_case.py::test_result"
+      ],
+      "cwd": "/tmp/codewitness-run-fmjjhwz8/checkout",
+      "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_result __________________________________\n\n    def test_result():\n>       assert measure() == 5\nE       assert 6 == 5\nE        +  where 6 = measure()\n\ntest_case.py:3: AssertionError\n=============================== warnings summary ===============================\ntest_case.py::test_result\n  /home/azfaryasin/Code/Code-Witness/.venv/lib/python3.14/site-packages/coverage/control.py:803: CoverageWarning: Dynamic contexts aren't supported with core=sysmon; context data may be incomplete (no-sysmon-context); see https://coverage.readthedocs.io/en/7.16.2/messages.html#warning-no-sysmon-context\n    self._warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n================================ tests coverage ================================\n_______________ coverage: platform linux, python 3.14.7-final-0 ________________\n\nCoverage JSON written to file /tmp/codewitness-run-fmjjhwz8/artifacts/coverage.json\n=========================== short test summary info ============================\nFAILED test_case.py::test_result - assert 6 == 5\n1 failed, 1 warning in 0.02s\n",
+      "stderr": "",
+      "duration_seconds": 0.33296488400003454,
+      "started_at": "2026-10-15T13:15:45.151609+00:00",
+      "timeout_seconds": 3,
+      "environment": {
+        "isolation": "trusted-fixture-process-only",
+        "python": "3.14.7 (main, Aug 14 2026, 06:38:32) [GCC 16.2.1 20260810]",
+        "platform": "Linux-7.2.8-1-cachyos-x86_64-with-glibc2.44",
+        "network": "not isolated",
+        "pytest": "9.1.1",
+        "pytest-cov": "7.1.0",
+        "coverage": "7.16.2",
+        "env.PATH": "/bin:/usr/bin",
+        "env.HOME": "/tmp/codewitness-run-fmjjhwz8",
+        "env.TMPDIR": "/tmp/codewitness-run-fmjjhwz8",
+        "env.PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "env.PYTHONDONTWRITEBYTECODE": "1",
+        "env.COVERAGE_FILE": "/tmp/codewitness-run-fmjjhwz8/artifacts/.coverage",
+        "env.LANG": "C.UTF-8",
+        "worker_sha256": "f34c55b214f5c1695683231b8f4eec9b33b66bdda7cfed653408a4e339b83403",
+        "coverage_config": "[run]\nbranch = False\n[json]\nshow_contexts = True\n",
+        "pytest_config": "[pytest]\n",
+        "snapshot": "Committed blobs only; no Git metadata, symlinks, or submodules",
+        "limits": "1 GiB address space; 8 MiB per output file; CPU timeout+1 seconds"
+      },
+      "failure_signatures": [
+        "1ce41c6f522e990d05e2d6da60e6ee4de924f4731eed4df2903aa4532822e74b"
+      ],
+      "files": {
+        "calc.py": {
+          "executed_lines": [
+            1,
+            2
+          ],
+          "test_lines": [
+            2
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        },
+        "extra.py": {
+          "executed_lines": [],
+          "test_lines": [],
+          "contexts": {}
+        },
+        "test_case.py": {
+          "executed_lines": [
+            1,
+            2,
+            3
+          ],
+          "test_lines": [
+            3
+          ],
+          "contexts": {
+            "1": [
+              ""
+            ],
+            "2": [
+              ""
+            ],
+            "3": [
+              "test_case.py::test_result|run"
+            ]
+          }
+        }
+      },
+      "functions": [
+        {
+          "function_id": "e4bebdee51b356ed7f642ae8d6b7423bf0f5f1adc5ee6e30c50041c24f710054",
+          "path": "calc.py",
+          "function": "measure",
+          "lines": [
+            2
+          ]
+        },
+        {
+          "function_id": "76b4e2fb0dc71dc8455517b79ba61e6ed4a4a4c92736ddd4c19111e791918790",
+          "path": "test_case.py",
+          "function": "test_result",
+          "lines": [
+            3
+          ]
+        }
+      ],
+      "warnings": [
+        "Trusted fixture process only; filesystem and network are not sandboxed."
+      ]
+    }
+  ],
+  "graph": {
+    "nodes": [
+      {
+        "id": "059ca9d3fa71963a0451384e3af18ed303ee301b59ed7f31217a233e43bebf30",
+        "labels": [
+          "Commit"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "0d1564cab9ef6db00cade53adb3ea1992f4957dafaa8a70fee84a711fb83d671",
+        "labels": [
+          "FileVersion"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": "test_case.py",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "1d9746a261cf4ff3a0b3ae6a165dd097",
+        "labels": [
+          "TestRun"
+        ],
+        "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "2023e41817320982e90740407bdb9bc7548241125e995569a266ee6eca8061a0",
+        "labels": [
+          "Failure"
+        ],
+        "revision": null,
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "28f232f71cb0c09edc9d8977065ee0c93a37fb3babd1b7ffd0015042e64bd3d5",
+        "labels": [
+          "FileVersion"
+        ],
+        "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+        "path": "test_case.py",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "2a462731dad069df4cb64978a59ce7c8eec8bf4ec394e4095ac0deb271ba0bdd",
+        "labels": [
+          "FunctionVersion"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": "calc.py",
+        "function": "measure",
+        "start": 1,
+        "end": 2
+      },
+      {
+        "id": "2afadce5e5cdb89ae017556c6af0e848574126c51545c4cbe47d1c9a388ec746",
+        "labels": [
+          "FileVersion"
+        ],
+        "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+        "path": "calc.py",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "38e16124d0721de36356f4bc4db3bc6a5365db0d8d82ebc9ce3884de79c649bb",
+        "labels": [
+          "Test"
+        ],
+        "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "43b0c344986f4baba2b2a8007359b9da",
+        "labels": [
+          "TestRun"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "44b6d20acc7f4627a060aebb198d9a27",
+        "labels": [
+          "TestRun"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "5a814340c23f8efb17bf80c7ed8bb3978adf41c21805e78cac247bad62b6ffd7",
+        "labels": [
+          "Failure"
+        ],
+        "revision": null,
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "5bc2b3ec8ac725c6802850fad50471e479a0bd671b1d10f19ffe524db5b65832",
+        "labels": [
+          "FileVersion"
+        ],
+        "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+        "path": "calc.py",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "62465369cd8f4436ac46d75ac7bbc9ed",
+        "labels": [
+          "Experiment"
+        ],
+        "revision": null,
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "6cf3308cc25d5f40c90dabdde19172a49ad3e4b37423842351c4047c206b5c3d",
+        "labels": [
+          "Test"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "7304effd144f49e8ab45f935ffad0e78",
+        "labels": [
+          "TestRun"
+        ],
+        "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "76b4e2fb0dc71dc8455517b79ba61e6ed4a4a4c92736ddd4c19111e791918790",
+        "labels": [
+          "FunctionVersion"
+        ],
+        "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+        "path": "test_case.py",
+        "function": "test_result",
+        "start": 2,
+        "end": 3
+      },
+      {
+        "id": "84d1dadc01674561aac26dd83e1f2d6b",
+        "labels": [
+          "TestRun"
+        ],
+        "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "89024281b2934a889332fd826a9c9b8a",
+        "labels": [
+          "TestRun"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "89034e25495cd00420e59da6b8b560e457ca6737015fc3d24a973f2d8b2c830d",
+        "labels": [
+          "Failure"
+        ],
+        "revision": null,
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "8a67023e32595c254bff61252eb6d4dffcc5f5bdb0f4bf422b586ad836394ce8",
+        "labels": [
+          "FileVersion"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": "calc.py",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "8a76782be85a44b04968ddc94d210a75ccce553ae943cc827e77899462f9d562",
+        "labels": [
+          "FunctionVersion"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": "test_case.py",
+        "function": "test_result",
+        "start": 2,
+        "end": 3
+      },
+      {
+        "id": "9cd62c844489cdb01907e6e501c7b664428dfc57e127d65395a757a6cc11638d",
+        "labels": [
+          "FunctionVersion"
+        ],
+        "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+        "path": "calc.py",
+        "function": "measure",
+        "start": 1,
+        "end": 2
+      },
+      {
+        "id": "9d8381e78a20a3cb673760218439ed955bfcb709ceae159f4aea07f616370ff6",
+        "labels": [
+          "FunctionVersion"
+        ],
+        "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+        "path": "test_case.py",
+        "function": "test_result",
+        "start": 2,
+        "end": 3
+      },
+      {
+        "id": "a743c7c016c2275e497d457a6bd19d5dcbc48f8768008b5f9c442808b40a745f",
+        "labels": [
+          "FunctionVersion"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": "extra.py",
+        "function": "archive",
+        "start": 1,
+        "end": 2
+      },
+      {
+        "id": "ac6d07cd8b3a3e8b65f3c69fff7bd40e0fdbd5234ea1dc8c01e20ea4a10f1344",
+        "labels": [
+          "Failure"
+        ],
+        "revision": null,
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "b17eb23dd2062dc84a902324ed539c46c483a132cc55141f26e55518bbc7e47c",
+        "labels": [
+          "Failure"
+        ],
+        "revision": null,
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "b876c24aead838a6dc349a18bd7271e63ddeef2e6d541dc7ab74843a72881ee9",
+        "labels": [
+          "FileVersion"
+        ],
+        "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+        "path": "test_case.py",
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "d374318e715143cab4758d616e1fc3c8",
+        "labels": [
+          "TestRun"
+        ],
+        "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "d3d50f7c74c190a109d56b9dd3c2e3fff14577a7323e129b2d542118900112d6",
+        "labels": [
+          "Test"
+        ],
+        "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "e0c79318eab723d69a4a8cfc17857fe3fad38e3efef622fa618b4f324fe87697",
+        "labels": [
+          "Commit"
+        ],
+        "revision": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "e4bebdee51b356ed7f642ae8d6b7423bf0f5f1adc5ee6e30c50041c24f710054",
+        "labels": [
+          "FunctionVersion"
+        ],
+        "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+        "path": "calc.py",
+        "function": "measure",
+        "start": 1,
+        "end": 2
+      },
+      {
+        "id": "e6403014d773b56f9e0bb1dca68efedc7bc0380d90a7981cc2b6766e1acdffb5",
+        "labels": [
+          "Commit"
+        ],
+        "revision": "84feef76e5317cafc0b897136f1bf77c43af9dff",
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "e752e25db53549cf866e48b7f1ff2b02",
+        "labels": [
+          "Investigation"
+        ],
+        "revision": null,
+        "path": null,
+        "function": null,
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "ecc7137f5ca10e61f413088e50458657114d72844cd8fa8eefb8c3b57287188a",
+        "labels": [
+          "Change"
+        ],
+        "revision": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "path": "extra.py",
+        "function": null,
+        "start": null,
+        "end": null
+      }
+    ],
+    "edges": [
+      {
+        "source": "059ca9d3fa71963a0451384e3af18ed303ee301b59ed7f31217a233e43bebf30",
+        "target": "0d1564cab9ef6db00cade53adb3ea1992f4957dafaa8a70fee84a711fb83d671",
+        "relationship": "HAS_FILE",
+        "role": null
+      },
+      {
+        "source": "059ca9d3fa71963a0451384e3af18ed303ee301b59ed7f31217a233e43bebf30",
+        "target": "8a67023e32595c254bff61252eb6d4dffcc5f5bdb0f4bf422b586ad836394ce8",
+        "relationship": "HAS_FILE",
+        "role": null
+      },
+      {
+        "source": "059ca9d3fa71963a0451384e3af18ed303ee301b59ed7f31217a233e43bebf30",
+        "target": "ecc7137f5ca10e61f413088e50458657114d72844cd8fa8eefb8c3b57287188a",
+        "relationship": "CONTAINS",
+        "role": null
+      },
+      {
+        "source": "0d1564cab9ef6db00cade53adb3ea1992f4957dafaa8a70fee84a711fb83d671",
+        "target": "8a76782be85a44b04968ddc94d210a75ccce553ae943cc827e77899462f9d562",
+        "relationship": "DEFINES",
+        "role": null
+      },
+      {
+        "source": "1d9746a261cf4ff3a0b3ae6a165dd097",
+        "target": "38e16124d0721de36356f4bc4db3bc6a5365db0d8d82ebc9ce3884de79c649bb",
+        "relationship": "EXECUTES",
+        "role": null
+      },
+      {
+        "source": "1d9746a261cf4ff3a0b3ae6a165dd097",
+        "target": "5bc2b3ec8ac725c6802850fad50471e479a0bd671b1d10f19ffe524db5b65832",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "1d9746a261cf4ff3a0b3ae6a165dd097",
+        "target": "9cd62c844489cdb01907e6e501c7b664428dfc57e127d65395a757a6cc11638d",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "1d9746a261cf4ff3a0b3ae6a165dd097",
+        "target": "9d8381e78a20a3cb673760218439ed955bfcb709ceae159f4aea07f616370ff6",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "1d9746a261cf4ff3a0b3ae6a165dd097",
+        "target": "b876c24aead838a6dc349a18bd7271e63ddeef2e6d541dc7ab74843a72881ee9",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "1d9746a261cf4ff3a0b3ae6a165dd097",
+        "target": "e0c79318eab723d69a4a8cfc17857fe3fad38e3efef622fa618b4f324fe87697",
+        "relationship": "AT_REVISION",
+        "role": null
+      },
+      {
+        "source": "28f232f71cb0c09edc9d8977065ee0c93a37fb3babd1b7ffd0015042e64bd3d5",
+        "target": "76b4e2fb0dc71dc8455517b79ba61e6ed4a4a4c92736ddd4c19111e791918790",
+        "relationship": "DEFINES",
+        "role": null
+      },
+      {
+        "source": "2afadce5e5cdb89ae017556c6af0e848574126c51545c4cbe47d1c9a388ec746",
+        "target": "e4bebdee51b356ed7f642ae8d6b7423bf0f5f1adc5ee6e30c50041c24f710054",
+        "relationship": "DEFINES",
+        "role": null
+      },
+      {
+        "source": "43b0c344986f4baba2b2a8007359b9da",
+        "target": "059ca9d3fa71963a0451384e3af18ed303ee301b59ed7f31217a233e43bebf30",
+        "relationship": "AT_REVISION",
+        "role": null
+      },
+      {
+        "source": "43b0c344986f4baba2b2a8007359b9da",
+        "target": "0d1564cab9ef6db00cade53adb3ea1992f4957dafaa8a70fee84a711fb83d671",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "43b0c344986f4baba2b2a8007359b9da",
+        "target": "2a462731dad069df4cb64978a59ce7c8eec8bf4ec394e4095ac0deb271ba0bdd",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "43b0c344986f4baba2b2a8007359b9da",
+        "target": "6cf3308cc25d5f40c90dabdde19172a49ad3e4b37423842351c4047c206b5c3d",
+        "relationship": "EXECUTES",
+        "role": null
+      },
+      {
+        "source": "43b0c344986f4baba2b2a8007359b9da",
+        "target": "8a67023e32595c254bff61252eb6d4dffcc5f5bdb0f4bf422b586ad836394ce8",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "43b0c344986f4baba2b2a8007359b9da",
+        "target": "8a76782be85a44b04968ddc94d210a75ccce553ae943cc827e77899462f9d562",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "43b0c344986f4baba2b2a8007359b9da",
+        "target": "b17eb23dd2062dc84a902324ed539c46c483a132cc55141f26e55518bbc7e47c",
+        "relationship": "OBSERVED",
+        "role": null
+      },
+      {
+        "source": "44b6d20acc7f4627a060aebb198d9a27",
+        "target": "059ca9d3fa71963a0451384e3af18ed303ee301b59ed7f31217a233e43bebf30",
+        "relationship": "AT_REVISION",
+        "role": null
+      },
+      {
+        "source": "44b6d20acc7f4627a060aebb198d9a27",
+        "target": "0d1564cab9ef6db00cade53adb3ea1992f4957dafaa8a70fee84a711fb83d671",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "44b6d20acc7f4627a060aebb198d9a27",
+        "target": "2023e41817320982e90740407bdb9bc7548241125e995569a266ee6eca8061a0",
+        "relationship": "OBSERVED",
+        "role": null
+      },
+      {
+        "source": "44b6d20acc7f4627a060aebb198d9a27",
+        "target": "2a462731dad069df4cb64978a59ce7c8eec8bf4ec394e4095ac0deb271ba0bdd",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "44b6d20acc7f4627a060aebb198d9a27",
+        "target": "6cf3308cc25d5f40c90dabdde19172a49ad3e4b37423842351c4047c206b5c3d",
+        "relationship": "EXECUTES",
+        "role": null
+      },
+      {
+        "source": "44b6d20acc7f4627a060aebb198d9a27",
+        "target": "8a67023e32595c254bff61252eb6d4dffcc5f5bdb0f4bf422b586ad836394ce8",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "44b6d20acc7f4627a060aebb198d9a27",
+        "target": "8a76782be85a44b04968ddc94d210a75ccce553ae943cc827e77899462f9d562",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "5bc2b3ec8ac725c6802850fad50471e479a0bd671b1d10f19ffe524db5b65832",
+        "target": "9cd62c844489cdb01907e6e501c7b664428dfc57e127d65395a757a6cc11638d",
+        "relationship": "DEFINES",
+        "role": null
+      },
+      {
+        "source": "62465369cd8f4436ac46d75ac7bbc9ed",
+        "target": "1d9746a261cf4ff3a0b3ae6a165dd097",
+        "relationship": "PRODUCED",
+        "role": "GOOD_BASELINE"
+      },
+      {
+        "source": "62465369cd8f4436ac46d75ac7bbc9ed",
+        "target": "43b0c344986f4baba2b2a8007359b9da",
+        "relationship": "PRODUCED",
+        "role": "BAD_BASELINE"
+      },
+      {
+        "source": "62465369cd8f4436ac46d75ac7bbc9ed",
+        "target": "7304effd144f49e8ab45f935ffad0e78",
+        "relationship": "PRODUCED",
+        "role": "REVERT"
+      },
+      {
+        "source": "62465369cd8f4436ac46d75ac7bbc9ed",
+        "target": "84d1dadc01674561aac26dd83e1f2d6b",
+        "relationship": "PRODUCED",
+        "role": "REVERT"
+      },
+      {
+        "source": "62465369cd8f4436ac46d75ac7bbc9ed",
+        "target": "89024281b2934a889332fd826a9c9b8a",
+        "relationship": "PRODUCED",
+        "role": "BAD_BASELINE"
+      },
+      {
+        "source": "62465369cd8f4436ac46d75ac7bbc9ed",
+        "target": "d374318e715143cab4758d616e1fc3c8",
+        "relationship": "PRODUCED",
+        "role": "GOOD_BASELINE"
+      },
+      {
+        "source": "62465369cd8f4436ac46d75ac7bbc9ed",
+        "target": "ecc7137f5ca10e61f413088e50458657114d72844cd8fa8eefb8c3b57287188a",
+        "relationship": "EVALUATES",
+        "role": null
+      },
+      {
+        "source": "7304effd144f49e8ab45f935ffad0e78",
+        "target": "28f232f71cb0c09edc9d8977065ee0c93a37fb3babd1b7ffd0015042e64bd3d5",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "7304effd144f49e8ab45f935ffad0e78",
+        "target": "2afadce5e5cdb89ae017556c6af0e848574126c51545c4cbe47d1c9a388ec746",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "7304effd144f49e8ab45f935ffad0e78",
+        "target": "5a814340c23f8efb17bf80c7ed8bb3978adf41c21805e78cac247bad62b6ffd7",
+        "relationship": "OBSERVED",
+        "role": null
+      },
+      {
+        "source": "7304effd144f49e8ab45f935ffad0e78",
+        "target": "76b4e2fb0dc71dc8455517b79ba61e6ed4a4a4c92736ddd4c19111e791918790",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "7304effd144f49e8ab45f935ffad0e78",
+        "target": "d3d50f7c74c190a109d56b9dd3c2e3fff14577a7323e129b2d542118900112d6",
+        "relationship": "EXECUTES",
+        "role": null
+      },
+      {
+        "source": "7304effd144f49e8ab45f935ffad0e78",
+        "target": "e4bebdee51b356ed7f642ae8d6b7423bf0f5f1adc5ee6e30c50041c24f710054",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "7304effd144f49e8ab45f935ffad0e78",
+        "target": "e6403014d773b56f9e0bb1dca68efedc7bc0380d90a7981cc2b6766e1acdffb5",
+        "relationship": "AT_REVISION",
+        "role": null
+      },
+      {
+        "source": "84d1dadc01674561aac26dd83e1f2d6b",
+        "target": "28f232f71cb0c09edc9d8977065ee0c93a37fb3babd1b7ffd0015042e64bd3d5",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "84d1dadc01674561aac26dd83e1f2d6b",
+        "target": "2afadce5e5cdb89ae017556c6af0e848574126c51545c4cbe47d1c9a388ec746",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "84d1dadc01674561aac26dd83e1f2d6b",
+        "target": "76b4e2fb0dc71dc8455517b79ba61e6ed4a4a4c92736ddd4c19111e791918790",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "84d1dadc01674561aac26dd83e1f2d6b",
+        "target": "ac6d07cd8b3a3e8b65f3c69fff7bd40e0fdbd5234ea1dc8c01e20ea4a10f1344",
+        "relationship": "OBSERVED",
+        "role": null
+      },
+      {
+        "source": "84d1dadc01674561aac26dd83e1f2d6b",
+        "target": "d3d50f7c74c190a109d56b9dd3c2e3fff14577a7323e129b2d542118900112d6",
+        "relationship": "EXECUTES",
+        "role": null
+      },
+      {
+        "source": "84d1dadc01674561aac26dd83e1f2d6b",
+        "target": "e4bebdee51b356ed7f642ae8d6b7423bf0f5f1adc5ee6e30c50041c24f710054",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "84d1dadc01674561aac26dd83e1f2d6b",
+        "target": "e6403014d773b56f9e0bb1dca68efedc7bc0380d90a7981cc2b6766e1acdffb5",
+        "relationship": "AT_REVISION",
+        "role": null
+      },
+      {
+        "source": "89024281b2934a889332fd826a9c9b8a",
+        "target": "059ca9d3fa71963a0451384e3af18ed303ee301b59ed7f31217a233e43bebf30",
+        "relationship": "AT_REVISION",
+        "role": null
+      },
+      {
+        "source": "89024281b2934a889332fd826a9c9b8a",
+        "target": "0d1564cab9ef6db00cade53adb3ea1992f4957dafaa8a70fee84a711fb83d671",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "89024281b2934a889332fd826a9c9b8a",
+        "target": "2a462731dad069df4cb64978a59ce7c8eec8bf4ec394e4095ac0deb271ba0bdd",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "89024281b2934a889332fd826a9c9b8a",
+        "target": "6cf3308cc25d5f40c90dabdde19172a49ad3e4b37423842351c4047c206b5c3d",
+        "relationship": "EXECUTES",
+        "role": null
+      },
+      {
+        "source": "89024281b2934a889332fd826a9c9b8a",
+        "target": "89034e25495cd00420e59da6b8b560e457ca6737015fc3d24a973f2d8b2c830d",
+        "relationship": "OBSERVED",
+        "role": null
+      },
+      {
+        "source": "89024281b2934a889332fd826a9c9b8a",
+        "target": "8a67023e32595c254bff61252eb6d4dffcc5f5bdb0f4bf422b586ad836394ce8",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "89024281b2934a889332fd826a9c9b8a",
+        "target": "8a76782be85a44b04968ddc94d210a75ccce553ae943cc827e77899462f9d562",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "8a67023e32595c254bff61252eb6d4dffcc5f5bdb0f4bf422b586ad836394ce8",
+        "target": "2a462731dad069df4cb64978a59ce7c8eec8bf4ec394e4095ac0deb271ba0bdd",
+        "relationship": "DEFINES",
+        "role": null
+      },
+      {
+        "source": "b876c24aead838a6dc349a18bd7271e63ddeef2e6d541dc7ab74843a72881ee9",
+        "target": "9d8381e78a20a3cb673760218439ed955bfcb709ceae159f4aea07f616370ff6",
+        "relationship": "DEFINES",
+        "role": null
+      },
+      {
+        "source": "d374318e715143cab4758d616e1fc3c8",
+        "target": "38e16124d0721de36356f4bc4db3bc6a5365db0d8d82ebc9ce3884de79c649bb",
+        "relationship": "EXECUTES",
+        "role": null
+      },
+      {
+        "source": "d374318e715143cab4758d616e1fc3c8",
+        "target": "5bc2b3ec8ac725c6802850fad50471e479a0bd671b1d10f19ffe524db5b65832",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "d374318e715143cab4758d616e1fc3c8",
+        "target": "9cd62c844489cdb01907e6e501c7b664428dfc57e127d65395a757a6cc11638d",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "d374318e715143cab4758d616e1fc3c8",
+        "target": "9d8381e78a20a3cb673760218439ed955bfcb709ceae159f4aea07f616370ff6",
+        "relationship": "COVERS",
+        "role": null
+      },
+      {
+        "source": "d374318e715143cab4758d616e1fc3c8",
+        "target": "b876c24aead838a6dc349a18bd7271e63ddeef2e6d541dc7ab74843a72881ee9",
+        "relationship": "COVERS_FILE",
+        "role": null
+      },
+      {
+        "source": "d374318e715143cab4758d616e1fc3c8",
+        "target": "e0c79318eab723d69a4a8cfc17857fe3fad38e3efef622fa618b4f324fe87697",
+        "relationship": "AT_REVISION",
+        "role": null
+      },
+      {
+        "source": "e0c79318eab723d69a4a8cfc17857fe3fad38e3efef622fa618b4f324fe87697",
+        "target": "5bc2b3ec8ac725c6802850fad50471e479a0bd671b1d10f19ffe524db5b65832",
+        "relationship": "HAS_FILE",
+        "role": null
+      },
+      {
+        "source": "e0c79318eab723d69a4a8cfc17857fe3fad38e3efef622fa618b4f324fe87697",
+        "target": "b876c24aead838a6dc349a18bd7271e63ddeef2e6d541dc7ab74843a72881ee9",
+        "relationship": "HAS_FILE",
+        "role": null
+      },
+      {
+        "source": "e6403014d773b56f9e0bb1dca68efedc7bc0380d90a7981cc2b6766e1acdffb5",
+        "target": "28f232f71cb0c09edc9d8977065ee0c93a37fb3babd1b7ffd0015042e64bd3d5",
+        "relationship": "HAS_FILE",
+        "role": null
+      },
+      {
+        "source": "e6403014d773b56f9e0bb1dca68efedc7bc0380d90a7981cc2b6766e1acdffb5",
+        "target": "2afadce5e5cdb89ae017556c6af0e848574126c51545c4cbe47d1c9a388ec746",
+        "relationship": "HAS_FILE",
+        "role": null
+      },
+      {
+        "source": "e752e25db53549cf866e48b7f1ff2b02",
+        "target": "44b6d20acc7f4627a060aebb198d9a27",
+        "relationship": "FAILING_RUN",
+        "role": null
+      },
+      {
+        "source": "e752e25db53549cf866e48b7f1ff2b02",
+        "target": "62465369cd8f4436ac46d75ac7bbc9ed",
+        "relationship": "HAS_EXPERIMENT",
+        "role": null
+      },
+      {
+        "source": "ecc7137f5ca10e61f413088e50458657114d72844cd8fa8eefb8c3b57287188a",
+        "target": "a743c7c016c2275e497d457a6bd19d5dcbc48f8768008b5f9c442808b40a745f",
+        "relationship": "MODIFIES",
+        "role": null
+      }
+    ]
+  },
+  "reproduction": [
+    "Use the same trusted fixture repository and locked Python dependencies.",
+    "POST /api/v1/experiments with experiment.request to rerun with fresh workspaces.",
+    "Exact executed Git argv are in experiment.git_actions; worker/pytest argv and logs are in runs.",
+    "experiment.patch is the forward candidate patch; its inverse was applied for removal.",
+    "Temporary clone paths have been deleted. Synthetic commit IDs are historical; source trees and patch are recorded."
+  ]
+}

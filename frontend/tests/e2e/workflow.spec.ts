@@ -27,6 +27,13 @@ test("real investigation, suspect selection, verification, refresh, export and c
   await expect(page.locator(".react-flow__node")).not.toHaveCount(0);
   const suspectButtons = page.locator(".suspects button");
   await expect(suspectButtons).toHaveCount(2);
+  const investigationId = new URL(page.url()).searchParams.get("investigation");
+  const backend = await (
+    await page.request.get(`/api/backend/investigations/${investigationId}`)
+  ).json();
+  expect(await suspectButtons.locator("strong").allTextContents()).toEqual(
+    backend.suspects.map((s: { function: string }) => s.function),
+  );
   await suspectButtons.nth(1).click();
   await expect(suspectButtons.nth(1)).toHaveClass("active");
   await expect(page.locator(".candidate-bar strong")).toHaveText("unused");
@@ -43,6 +50,8 @@ test("real investigation, suspect selection, verification, refresh, export and c
     fullPage: true,
   });
   await page.getByRole("button", { name: "Verify candidate" }).click();
+  await expect(page.locator(".badge.running")).toBeVisible();
+  await page.reload();
   await expect(
     page.locator(".badge").filter({ hasText: /^VERIFIED$/ }),
   ).toBeVisible({ timeout: 90000 });

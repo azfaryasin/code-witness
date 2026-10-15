@@ -1,0 +1,154 @@
+{
+  "b01": {
+    "title": "Direct changed line",
+    "culprits": [
+      {
+        "commit": "3fa502f405b2eb94a96a69dbcce4913d0f09a987",
+        "path": "calc.py",
+        "function": "amount"
+      }
+    ],
+    "expected_tiers": {
+      "amount": 1
+    },
+    "note": ""
+  },
+  "b02": {
+    "title": "Indirect dependency",
+    "culprits": [
+      {
+        "commit": "5ff6825cf6e401679e05fd16a32479d031ecc9e4",
+        "path": "calc.py",
+        "function": "leaf"
+      }
+    ],
+    "expected_tiers": {
+      "leaf": 1
+    },
+    "note": "Actual execution covers the leaf; static paths need not improve direct coverage."
+  },
+  "b03": {
+    "title": "Multiple executed changes",
+    "culprits": [
+      {
+        "commit": "81d1026674ff3ec208790ae35f6cef9f632fd0f0",
+        "path": "calc.py",
+        "function": "fee"
+      }
+    ],
+    "expected_tiers": {
+      "base": 1,
+      "fee": 1
+    },
+    "note": ""
+  },
+  "b04": {
+    "title": "Executed function, unexecuted edit",
+    "culprits": [
+      {
+        "commit": "ca2d5103145a2be37d2423e9198f3e89c455ecf5",
+        "path": "calc.py",
+        "function": "offset"
+      }
+    ],
+    "expected_tiers": {
+      "branch": 2,
+      "offset": 1
+    },
+    "note": ""
+  },
+  "b05": {
+    "title": "Unrelated same-commit edit",
+    "culprits": [
+      {
+        "commit": "931bad2a712a1af0b5dd86dabfd68e97a0ea1db2",
+        "path": "calc.py",
+        "function": "price"
+      }
+    ],
+    "expected_tiers": {
+      "archive": 4,
+      "price": 1
+    },
+    "note": ""
+  },
+  "b06": {
+    "title": "Interacting changes",
+    "culprits": [
+      {
+        "commit": "caeea0d5cc22e123d422680814afaa9944e38784",
+        "path": "calc.py",
+        "function": "left"
+      },
+      {
+        "commit": "caeea0d5cc22e123d422680814afaa9944e38784",
+        "path": "calc.py",
+        "function": "right"
+      }
+    ],
+    "expected_tiers": {
+      "left": 1,
+      "right": 1
+    },
+    "note": "Both changes jointly cause failure; either removal repairs it. VERIFIED does not imply a unique culprit."
+  },
+  "b07": {
+    "title": "Cross-boundary patch isolation",
+    "culprits": [
+      {
+        "commit": "4393bd9280e807c1e4b45dda975daf8144b2914f",
+        "path": "calc.py",
+        "function": "first"
+      }
+    ],
+    "expected_tiers": {},
+    "note": "One zero-context hunk spans two functions; function isolation must be inconclusive."
+  },
+  "b08": {
+    "title": "Invalid regression boundary",
+    "culprits": [],
+    "expected_tiers": {},
+    "note": "Both baselines fail; excluded from localization accuracy, retained in outcome metrics."
+  },
+  "b09": {
+    "title": "Several commits",
+    "culprits": [
+      {
+        "commit": "2649bff27161bb7d838ab9211482419a0693c2bd",
+        "path": "calc.py",
+        "function": "measure"
+      }
+    ],
+    "expected_tiers": {},
+    "note": "Only identical whole-file source permits historical coverage correspondence."
+  },
+  "b10": {
+    "title": "Dynamic call resolution",
+    "culprits": [
+      {
+        "commit": "139d54d680c94f274cfaae1443cdfdd21402b160",
+        "path": "calc.py",
+        "function": "operation"
+      }
+    ],
+    "expected_tiers": {
+      "operation": 1
+    },
+    "note": "Registry dispatch is unresolved statically; genuine coverage still sees the called function."
+  },
+  "b11": {
+    "title": "Default metadata and inferred dependency",
+    "culprits": [
+      {
+        "commit": "eeade881fa0e08fd6ec925e33d56435f3b8f351b",
+        "path": "calc.py",
+        "function": "target"
+      }
+    ],
+    "expected_tiers": {
+      "target": 3,
+      "archive": 4
+    },
+    "note": "The real optional call edge is not executed. The default metadata affects entry; target body has no test-context coverage. This deliberately exercises the static-only boundary, not a runtime trace."
+  }
+}

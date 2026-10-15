@@ -1,0 +1,812 @@
+{
+  "summaries": {
+    "recency": {
+      "eligible_cases": 10,
+      "top1": 0.5,
+      "top3": 1.0,
+      "mrr": 0.7333333333333333,
+      "all_culprits_top3": 1.0,
+      "experiments": 18,
+      "total_seconds": 58.845325251999725,
+      "outcomes": {
+        "VERIFIED": 9,
+        "REJECTED": 5,
+        "INCONCLUSIVE": 4
+      },
+      "outcome_rates": {
+        "VERIFIED": 0.5,
+        "SUPPORTED": 0.0,
+        "REJECTED": 0.2777777777777778,
+        "INCONCLUSIVE": 0.2222222222222222,
+        "ERROR": 0.0
+      }
+    },
+    "coverage": {
+      "eligible_cases": 10,
+      "top1": 0.8,
+      "top3": 1.0,
+      "mrr": 0.9,
+      "all_culprits_top3": 1.0,
+      "experiments": 14,
+      "total_seconds": 49.43519235099973,
+      "outcomes": {
+        "VERIFIED": 9,
+        "REJECTED": 2,
+        "INCONCLUSIVE": 3
+      },
+      "outcome_rates": {
+        "VERIFIED": 0.6428571428571429,
+        "SUPPORTED": 0.0,
+        "REJECTED": 0.14285714285714285,
+        "INCONCLUSIVE": 0.21428571428571427,
+        "ERROR": 0.0
+      }
+    },
+    "graph": {
+      "eligible_cases": 10,
+      "top1": 0.9,
+      "top3": 1.0,
+      "mrr": 0.95,
+      "all_culprits_top3": 1.0,
+      "experiments": 13,
+      "total_seconds": 46.81912862300021,
+      "outcomes": {
+        "VERIFIED": 9,
+        "REJECTED": 1,
+        "INCONCLUSIVE": 3
+      },
+      "outcome_rates": {
+        "VERIFIED": 0.6923076923076923,
+        "SUPPORTED": 0.0,
+        "REJECTED": 0.07692307692307693,
+        "INCONCLUSIVE": 0.23076923076923078,
+        "ERROR": 0.0
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "b01",
+      "title": "Direct changed line",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 5.62108998500014,
+      "tier_checks": {
+        "amount": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b01",
+      "title": "Direct changed line",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 5.461638880999999,
+      "tier_checks": {
+        "amount": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b01",
+      "title": "Direct changed line",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 5.430026669000085,
+      "tier_checks": {
+        "amount": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b02",
+      "title": "Indirect dependency",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 5.270354312999871,
+      "tier_checks": {
+        "leaf": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b02",
+      "title": "Indirect dependency",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 5.255991392999931,
+      "tier_checks": {
+        "leaf": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b02",
+      "title": "Indirect dependency",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 5.257558023000001,
+      "tier_checks": {
+        "leaf": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b03",
+      "title": "Multiple executed changes",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 2,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "REJECTED": 1,
+        "VERIFIED": 1
+      },
+      "total_seconds": 7.5751810779999005,
+      "tier_checks": {
+        "base": [
+          1
+        ],
+        "fee": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b03",
+      "title": "Multiple executed changes",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 2,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "REJECTED": 1,
+        "VERIFIED": 1
+      },
+      "total_seconds": 7.047015780999914,
+      "tier_checks": {
+        "base": [
+          1
+        ],
+        "fee": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b03",
+      "title": "Multiple executed changes",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 2,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "REJECTED": 1,
+        "VERIFIED": 1
+      },
+      "total_seconds": 6.626030231999948,
+      "tier_checks": {
+        "base": [
+          1
+        ],
+        "fee": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b04",
+      "title": "Executed function, unexecuted edit",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 2,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "REJECTED": 1,
+        "VERIFIED": 1
+      },
+      "total_seconds": 6.155298235000032,
+      "tier_checks": {
+        "branch": [
+          2
+        ],
+        "offset": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b04",
+      "title": "Executed function, unexecuted edit",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.905550306000009,
+      "tier_checks": {
+        "branch": [
+          2
+        ],
+        "offset": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b04",
+      "title": "Executed function, unexecuted edit",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.9401728980000144,
+      "tier_checks": {
+        "branch": [
+          2
+        ],
+        "offset": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b05",
+      "title": "Unrelated same-commit edit",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 2,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "REJECTED": 1,
+        "VERIFIED": 1
+      },
+      "total_seconds": 6.140409654999871,
+      "tier_checks": {
+        "archive": [
+          4
+        ],
+        "price": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b05",
+      "title": "Unrelated same-commit edit",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.8260286349999433,
+      "tier_checks": {
+        "archive": [
+          4
+        ],
+        "price": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b05",
+      "title": "Unrelated same-commit edit",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.863264645999948,
+      "tier_checks": {
+        "archive": [
+          4
+        ],
+        "price": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b06",
+      "title": "Interacting changes",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 4.132983428999978,
+      "tier_checks": {
+        "left": [
+          1
+        ],
+        "right": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b06",
+      "title": "Interacting changes",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 4.165447293000057,
+      "tier_checks": {
+        "left": [
+          1
+        ],
+        "right": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b06",
+      "title": "Interacting changes",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.9895327600000883,
+      "tier_checks": {
+        "left": [
+          1
+        ],
+        "right": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b07",
+      "title": "Cross-boundary patch isolation",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "INCONCLUSIVE": 2
+      },
+      "total_seconds": 3.746304282999972,
+      "tier_checks": {}
+    },
+    {
+      "case": "b07",
+      "title": "Cross-boundary patch isolation",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "INCONCLUSIVE": 2
+      },
+      "total_seconds": 3.7325348570000187,
+      "tier_checks": {}
+    },
+    {
+      "case": "b07",
+      "title": "Cross-boundary patch isolation",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "INCONCLUSIVE": 2
+      },
+      "total_seconds": 3.8259746150000637,
+      "tier_checks": {}
+    },
+    {
+      "case": "b08",
+      "title": "Invalid regression boundary",
+      "strategy": "recency",
+      "eligible": false,
+      "first_relevant_rank": null,
+      "all_culprits_top3": false,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "INCONCLUSIVE": 1
+      },
+      "total_seconds": 2.2884191590001137,
+      "tier_checks": {}
+    },
+    {
+      "case": "b08",
+      "title": "Invalid regression boundary",
+      "strategy": "coverage",
+      "eligible": false,
+      "first_relevant_rank": null,
+      "all_culprits_top3": false,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "INCONCLUSIVE": 1
+      },
+      "total_seconds": 2.2308248690000028,
+      "tier_checks": {}
+    },
+    {
+      "case": "b08",
+      "title": "Invalid regression boundary",
+      "strategy": "graph",
+      "eligible": false,
+      "first_relevant_rank": null,
+      "all_culprits_top3": false,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "INCONCLUSIVE": 1
+      },
+      "total_seconds": 2.258978002000049,
+      "tier_checks": {}
+    },
+    {
+      "case": "b09",
+      "title": "Several commits",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 3,
+      "all_culprits_top3": true,
+      "candidate_count": 3,
+      "experiments": 3,
+      "outcomes": {
+        "REJECTED": 1,
+        "INCONCLUSIVE": 1,
+        "VERIFIED": 1
+      },
+      "total_seconds": 7.738480403999915,
+      "tier_checks": {}
+    },
+    {
+      "case": "b09",
+      "title": "Several commits",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 3,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.9821311230000447,
+      "tier_checks": {}
+    },
+    {
+      "case": "b09",
+      "title": "Several commits",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 3,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.8974714559999484,
+      "tier_checks": {}
+    },
+    {
+      "case": "b10",
+      "title": "Dynamic call resolution",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.9307885419999593,
+      "tier_checks": {
+        "operation": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b10",
+      "title": "Dynamic call resolution",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.7757303169998977,
+      "tier_checks": {
+        "operation": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b10",
+      "title": "Dynamic call resolution",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 1,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.7770312630000262,
+      "tier_checks": {
+        "operation": [
+          1
+        ]
+      }
+    },
+    {
+      "case": "b11",
+      "title": "Default metadata and inferred dependency",
+      "strategy": "recency",
+      "eligible": true,
+      "first_relevant_rank": 2,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "REJECTED": 1,
+        "VERIFIED": 1
+      },
+      "total_seconds": 6.246016168999972,
+      "tier_checks": {
+        "target": [
+          3
+        ],
+        "archive": [
+          4
+        ]
+      }
+    },
+    {
+      "case": "b11",
+      "title": "Default metadata and inferred dependency",
+      "strategy": "coverage",
+      "eligible": true,
+      "first_relevant_rank": 2,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 2,
+      "outcomes": {
+        "REJECTED": 1,
+        "VERIFIED": 1
+      },
+      "total_seconds": 6.052298895999911,
+      "tier_checks": {
+        "target": [
+          3
+        ],
+        "archive": [
+          4
+        ]
+      }
+    },
+    {
+      "case": "b11",
+      "title": "Default metadata and inferred dependency",
+      "strategy": "graph",
+      "eligible": true,
+      "first_relevant_rank": 1,
+      "all_culprits_top3": true,
+      "candidate_count": 2,
+      "experiments": 1,
+      "outcomes": {
+        "VERIFIED": 1
+      },
+      "total_seconds": 3.953088059000038,
+      "tier_checks": {
+        "target": [
+          3
+        ],
+        "archive": [
+          4
+        ]
+      }
+    }
+  ],
+  "bisect": [
+    {
+      "case": "b01",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "3fa502f405b2eb94a96a69dbcce4913d0f09a987",
+      "duration_seconds": 0.3783348140000271,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    },
+    {
+      "case": "b02",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "5ff6825cf6e401679e05fd16a32479d031ecc9e4",
+      "duration_seconds": 0.33522413200000756,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    },
+    {
+      "case": "b03",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "81d1026674ff3ec208790ae35f6cef9f632fd0f0",
+      "duration_seconds": 0.2511505869999837,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    },
+    {
+      "case": "b04",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "ca2d5103145a2be37d2423e9198f3e89c455ecf5",
+      "duration_seconds": 0.25322674699998515,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    },
+    {
+      "case": "b05",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "931bad2a712a1af0b5dd86dabfd68e97a0ea1db2",
+      "duration_seconds": 0.26547960300001705,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    },
+    {
+      "case": "b06",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "caeea0d5cc22e123d422680814afaa9944e38784",
+      "duration_seconds": 0.2492599299999938,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    },
+    {
+      "case": "b07",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "4393bd9280e807c1e4b45dda975daf8144b2914f",
+      "duration_seconds": 0.24841054499995607,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    },
+    {
+      "case": "b08",
+      "eligible": false,
+      "correct_commit": false,
+      "skipped": "Actual baselines do not establish PASS/FAIL"
+    },
+    {
+      "case": "b09",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "2649bff27161bb7d838ab9211482419a0693c2bd",
+      "duration_seconds": 0.48559830800002146,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    },
+    {
+      "case": "b10",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "139d54d680c94f274cfaae1443cdfdd21402b160",
+      "duration_seconds": 0.25201154900003075,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    },
+    {
+      "case": "b11",
+      "eligible": true,
+      "correct_commit": true,
+      "exit_code": 0,
+      "first_bad_commit": "eeade881fa0e08fd6ec925e33d56435f3b8f351b",
+      "duration_seconds": 0.25276102600003014,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  ]
+}

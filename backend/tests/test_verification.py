@@ -301,3 +301,23 @@ def test_cancel_active_worker_cleans_snapshot(verification_fixture):
     assert time.monotonic() - started < 5
     assert run.outcome == "TIMEOUT" and any("cancelled" in w for w in run.warnings)
     assert not Path(run.cwd).exists()
+
+
+def test_cleanup_failure_is_not_a_verified_success(verification_fixture, monkeypatch):
+    import tempfile
+    from pathlib import Path
+
+    _, _, _, investigation, service = verification_fixture
+    original = tempfile.TemporaryDirectory
+
+    class CleanupFailure(original):
+        def __exit__(self, *args):
+            super().__exit__(*args)
+            if self.name.startswith(str(Path(self.name).parent / "codewitness-experiment-")):
+                raise PermissionError("injected experimental cleanup failure")
+
+    # Explicit fault injection, not a fabricated test outcome or coverage result.
+    monkeypatch.setattr(tempfile, "TemporaryDirectory", CleanupFailure)
+    result = service.execute(service.create(request_for(investigation)).id)
+    assert result.status == "ERROR" and "cleanup failure" in result.reason
+    assert result.reapply_runs and service.report(result.id).runs

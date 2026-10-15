@@ -2,16 +2,35 @@
 
 > Don't just watch what your coding agent did. Prove which change broke your application.
 
-CodeWitness is an open-source regression investigation platform in development. This
-checkpoint includes **Phase 5**, an interactive Next.js investigation dashboard, plus: actual Git history, revision-specific AST/diff analysis,
-real pytest coverage in explicitly trusted fixture snapshots, and graph-based suspect
-ranking plus repeated counterfactual verification behind typed FastAPI APIs. Ranking alone
-is not proof; experimental VERIFIED findings apply only within the tested conditions.
+CodeWitness is a local Python regression investigation prototype. Given a passing revision,
+a failing revision, and a pytest test, it ranks changed functions using real execution evidence
+and bounded FalkorDB dependency paths. It then removes and reapplies supported candidates in
+separate temporary clones to test whether the same failure disappears and returns.
 
-See [Phase 4 verification APIs, security boundary and actual Cypher](docs/phase4.md),
-[real counterfactual example](docs/phase4-example.json),
-[Phase 3 coverage and ranking](docs/phase3.md),
-[recorded fixture results](docs/phase3-example.json), and [validation](docs/validation.md).
+The working Next.js dashboard exposes ranked evidence, diffs, repeated verification, actual
+logs, cancellation, refresh recovery, and report exports. **Execution remains restricted to
+explicitly trusted fixture repositories. This is not production-ready or an untrusted-code sandbox.**
+
+Phase 6 adds 11 new runtime-label-blind synthetic histories and a reproducible graph ablation.
+Ten have valid regression boundaries; the invalid-baseline case remains in outcome metrics.
+
+| Ranking strategy | Top-1 | Top-3 | Verification attempts |
+| --- | ---: | ---: | ---: |
+| Recency only | 50% | 100% | 18 |
+| Coverage only | 80% | 100% | 14 |
+| Graph-enhanced | 90% | 100% | 13 |
+
+The graph improves one deliberately static-only case over coverage, not all dependency cases.
+These small in-project fixtures are not an independent real-world accuracy study. Git bisect
+found the causal **commit** in all ten eligible histories; CodeWitness additionally orders
+function-level candidates and tests interventions. No universal speed advantage is claimed.
+
+Start with the [benchmark methodology](docs/benchmark-methodology.md),
+[raw results and 45 real experiment reports](docs/benchmark-results/summary.md),
+[four-risk audit](docs/four-risk-audit.md), [reliability audit](docs/reliability.md),
+[architecture and Cypher](docs/architecture.md), and [executed validation](docs/validation.md).
+Coverage and experimental contracts remain documented in [Phase 3](docs/phase3.md) and
+[Phase 4](docs/phase4.md). The deterministic runtime pipeline has no LLM dependency.
 
 ## Run the interactive dashboard demo
 
@@ -210,3 +229,25 @@ future work. No frontend was added in this phase.
 
 No AI key is needed. VERIFIED denotes experimental evidence within the tested conditions,
 not universal causation. See [Phase 4 limitations](docs/phase4.md#remaining-limitations).
+
+## Reproduce the blind evaluation
+
+```bash
+uv sync --frozen --group integration
+.venv/bin/python scripts/benchmark.py --output /tmp/codewitness-benchmark-new
+```
+
+The output directory must be new. This starts real FalkorDB, creates reviewed Git histories,
+executes real pytest and Git bisect, and verifies top candidates independently for three
+strategies. Labels are revealed to the scorer only after the blind subprocess exits. JSON
+and Markdown results include incorrect rankings, inconclusive experiments, raw logs and
+original Git bundles. See the methodology for denominators and timing limitations.
+
+## AI-coding assistance disclosure
+
+OpenAI Codex assisted with implementation, synthetic benchmark design, automated tests,
+and documentation. No model selects suspects or determines experiment outcomes at runtime.
+Because the implementation and synthetic cases were developed with the same assistance,
+this evaluation must not be described as independent external validation. Test execution
+and preserved evidence support the specific claims reported here; human review and broader
+real-project evaluation are still required before wider use.

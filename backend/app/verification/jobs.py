@@ -1,3 +1,4 @@
+import logging
 from concurrent.futures import ThreadPoolExecutor
 from threading import BoundedSemaphore, Event, Lock
 
@@ -40,6 +41,11 @@ class VerificationJobs:
     def _execute(self, experiment_id, event):
         try:
             self.service.execute(experiment_id, event)
+        except Exception:
+            logging.getLogger(__name__).exception(
+                "Verification %s could not finalize; persisted unfinished jobs require restart recovery",
+                experiment_id,
+            )
         finally:
             with self.lock:
                 self.events.pop(experiment_id, None)

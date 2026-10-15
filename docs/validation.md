@@ -1,3 +1,63 @@
+# Phase 6 validation — 2026-10-15
+
+Executed against real local services in this workspace. Earlier phase records below remain historical; their “remaining work” statements do not describe current Phase 6 scope.
+
+| Command | Actual result |
+| --- | --- |
+| `.venv/bin/python scripts/benchmark.py --output docs/benchmark-results` | 11 new blind-input investigations; 45 independently executed experiments across three strategies; completed |
+| `.venv/bin/python scripts/validate_benchmark.py docs/benchmark-results` | 11 investigations, 45 distinct experiments, 304 recorded experimental pytest runs checked against reports and graph paths |
+| `.venv/bin/python scripts/test_integration.py` | **56 passed, 0 failed, 0 skipped**, 75.47 seconds; real FalkorDB |
+| `npm --prefix frontend test` | **12 passed, 0 failed**, four files |
+| `npm --prefix frontend run typecheck` | Passed, strict TypeScript |
+| `npm --prefix frontend run build` | Passed, production Next.js 16.4.1 webpack build |
+| `npm --prefix frontend run format:check` | Passed, all matched frontend source/config files |
+| `.venv/bin/ruff check backend worker scripts benchmarks` | Passed |
+| `.venv/bin/ruff format --check backend worker scripts benchmarks` | Passed, 40 files |
+| `.venv/bin/python -m compileall -q backend/app worker benchmarks scripts` | Passed |
+| `uv sync --frozen --offline --group integration` | Passed, 32 packages checked |
+| `PLAYWRIGHT_BROWSERS_PATH=/tmp/codewitness-browsers npm --prefix frontend run test:e2e` | **1 Chromium test passed**, 17.0 seconds; real fresh-start FalkorDB/API/production frontend stack |
+| `bash -n scripts/demo.sh` and `git diff --check` | Passed |
+
+The browser test creates a genuine investigation, compares UI order to the backend response,
+switches suspects, filters observed edges, refreshes while verification is RUNNING, verifies
+actual two-repeat PASS → FAIL → PASS → FAIL results, inspects logs and the experimental graph,
+exports JSON, cancels another real experiment, and checks 390px layout overflow. Updated
+screenshots are in [screenshots/](screenshots/). The test harness shuts down its services.
+
+The 56 backend cases include independent real-graph checks for each tier, actual graph shutdown,
+a hard-killed/restarted Uvicorn investigation, empty/incomplete graph projections, and an
+explicitly injected cleanup failure during a real verification. The cleanup injection is not
+claimed as a real OS permission failure. Existing timeout, cancellation, immutable-report,
+unsafe-isolation, flaky-baseline and restart recovery tests remain included.
+
+The original 22 benchmark baseline runs are stored separately from the 304 experimental runs.
+Recency / coverage / graph achieved Top-1 **50% / 80% / 90%**, Top-3 **100% / 100% / 100%**,
+and MRR **0.733 / 0.900 / 0.950** over ten eligible cases. Their experiment counts were
+**18 / 14 / 13**. One invalid regression boundary remains in outcome metrics. All eligible
+cases have at most three candidates; Top-3 is therefore weak evidence. The graph gain is one
+constructed static-only case. [Full denominators, timings and limitations](benchmark-methodology.md)
+and [generated results](benchmark-results/summary.md) are part of the evidence.
+
+Production ranking and generator/ablation fingerprints still match the recorded metadata;
+no rules or labels were changed after observing benchmark results. Git bisect found a causal
+commit in all ten valid histories; this is commit-level, not function-level accuracy.
+
+Unsuppressed warnings: upstream FastAPI/httpx deprecation, Vite's future native-config-loader
+warning, Playwright's unsupported-distribution fallback, Python's relative-venv-prefix warning,
+and Node's conflicting color-environment warning. They did not fail the recorded checks.
+No frontend ESLint setup exists; the executed frontend checks are TypeScript, Prettier, tests,
+and production compilation. Ruff covers Python. Docker was unavailable, so Compose was **not**
+tested. The verified path is FalkorDBLite/Uvicorn/Next.js on local loopback.
+
+Important remaining limits: trusted-fixture-only execution without a robust host sandbox,
+nontransactional graph imports, synchronous investigations without restart resumption,
+hard-crash worker/snapshot leftovers, single-process verification ownership, conservative
+patch isolation and static call resolution, disposable demo storage, and no independent
+real-project accuracy study. This project is **not production-ready**. See the
+[four-risk audit](four-risk-audit.md) and [reliability audit](reliability.md).
+
+---
+
 # Phase 4 validation — 2026-10-15
 
 Final executed results, Python 3.14.7 with real FalkorDBLite 0.10.0:

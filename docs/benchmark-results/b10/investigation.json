@@ -1,0 +1,103 @@
+{
+  "id": "8b05c6bb005b4d38b5b61a59cbce7f96",
+  "repository_id": "2a5907b6d21f9a5834e9a3a08233b07f3f868e6a9d5f24fa577284255626030d",
+  "good": "f0d4992ac211d7eb494ab02306ee23b45bcba059",
+  "bad": "139d54d680c94f274cfaae1443cdfdd21402b160",
+  "test_id": "test_case.py::test_result",
+  "good_run_id": "71094f2667344d19b548023ab1e0016b",
+  "bad_run_id": "73bdb46755284e0195d557d6515132e1",
+  "status": "RANKED",
+  "suspects": [
+    {
+      "id": "0bc9548d55c8d786eb5da9a952c747668b5192f2ab80d491c41ce86d1257718a",
+      "change_id": "8e643af0c9e5984de3b92bfc648b62f0677269c87feace88384e14fa57e003f6",
+      "commit": "139d54d680c94f274cfaae1443cdfdd21402b160",
+      "path": "calc.py",
+      "function": "operation",
+      "function_id": "0f8888e46ae915baef932f418d889715ad7785e1abd2ef4be64335de46c6d47f",
+      "changed_ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "old_ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "patch": "diff --git a/calc.py b/calc.py\nindex 1de0e72..83fd6b5 100644\n--- a/calc.py\n+++ b/calc.py\n@@ -2 +2 @@ def operation(n):\n-    return n + 3\n+    return n + 4\n",
+      "tier": 1,
+      "graph_distance": 0,
+      "covered_changed_lines": [
+        2
+      ],
+      "paths": [
+        {
+          "nodes": [
+            "53a82e94183dfb8276c45feae23fd69e9eb93a97ebeef0e6afc0645c3c67b09c",
+            "8e643af0c9e5984de3b92bfc648b62f0677269c87feace88384e14fa57e003f6",
+            "0f8888e46ae915baef932f418d889715ad7785e1abd2ef4be64335de46c6d47f"
+          ],
+          "relationships": [
+            "CONTAINS",
+            "MODIFIES"
+          ],
+          "kind": "change"
+        },
+        {
+          "nodes": [
+            "73bdb46755284e0195d557d6515132e1",
+            "0f8888e46ae915baef932f418d889715ad7785e1abd2ef4be64335de46c6d47f"
+          ],
+          "relationships": [
+            "COVERS"
+          ],
+          "kind": "observed"
+        },
+        {
+          "nodes": [
+            "73bdb46755284e0195d557d6515132e1",
+            "89555e472d6d8944324896de790bdeb046397039dec4dd5817f01df246901e07"
+          ],
+          "relationships": [
+            "EXECUTES"
+          ],
+          "kind": "observed"
+        },
+        {
+          "nodes": [
+            "73bdb46755284e0195d557d6515132e1",
+            "1e21d856062494f54f1313dce8729f8b99778ab89081bc538fb4fe843b649406"
+          ],
+          "relationships": [
+            "OBSERVED"
+          ],
+          "kind": "observed"
+        }
+      ],
+      "evidence_ids": [
+        "0f8888e46ae915baef932f418d889715ad7785e1abd2ef4be64335de46c6d47f",
+        "1e21d856062494f54f1313dce8729f8b99778ab89081bc538fb4fe843b649406",
+        "53a82e94183dfb8276c45feae23fd69e9eb93a97ebeef0e6afc0645c3c67b09c",
+        "73bdb46755284e0195d557d6515132e1",
+        "89555e472d6d8944324896de790bdeb046397039dec4dd5817f01df246901e07",
+        "8e643af0c9e5984de3b92bfc648b62f0677269c87feace88384e14fa57e003f6"
+      ],
+      "explanation": "Changed lines [2] executed in the selected test's contexts.",
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "Renames are represented as deletion/addition; cross-file calls are unresolved.",
+    "139d54d680c94f274cfaae1443cdfdd21402b160:calc.py: 1 unresolved calls",
+    "139d54d680c94f274cfaae1443cdfdd21402b160:test_case.py: 1 unresolved calls",
+    "f0d4992ac211d7eb494ab02306ee23b45bcba059:calc.py: 1 unresolved calls",
+    "f0d4992ac211d7eb494ab02306ee23b45bcba059:test_case.py: 1 unresolved calls",
+    "Trusted fixture process only; filesystem and network are not sandboxed.",
+    "Trusted fixture process only; filesystem and network are not sandboxed.",
+    "Suspect tiers express evidence relevance, not causality or probability.",
+    "Baselines ran once each; flaky behavior has not been excluded."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "exit_code": 0,
+  "first_bad_commit": "2649bff27161bb7d838ab9211482419a0693c2bd",
+  "duration_seconds": 0.48559830800002146,
+  "actions": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--quiet",
+        "--no-hardlinks",
+        "/tmp/codewitness-blind-inputs-6p527695/b09",
+        "/tmp/codewitness-bisect-hqhg3tc3/repo"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-hqhg3tc3/repo",
+        "bisect",
+        "start",
+        "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+        "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0"
+      ],
+      "exit_code": 0,
+      "stdout": "Bisecting: 0 revisions left to test after this (roughly 1 step)\n[101c4869ddefa81940fec902f8342145d16a8ace] revision 2\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-hqhg3tc3/repo",
+        "bisect",
+        "run",
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-c",
+        "/tmp/codewitness-bisect-hqhg3tc3/pytest.ini",
+        "test_case.py::test_result"
+      ],
+      "exit_code": 0,
+      "stdout": "running '/home/azfaryasin/Code/Code-Witness/.venv/bin/python' '-m' 'pytest' '-q' '-c' '/tmp/codewitness-bisect-hqhg3tc3/pytest.ini' 'test_case.py::test_result'\nF                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_result __________________________________\n\n    def test_result():\n>       assert measure() == 5\nE       assert 6 == 5\nE        +  where 6 = measure()\n\ntest_case.py:3: AssertionError\n=========================== short test summary info ============================\nFAILED test_case.py::test_result - assert 6 == 5\n1 failed in 0.01s\nBisecting: 0 revisions left to test after this (roughly 0 steps)\n[2649bff27161bb7d838ab9211482419a0693c2bd] revision 1\nrunning '/home/azfaryasin/Code/Code-Witness/.venv/bin/python' '-m' 'pytest' '-q' '-c' '/tmp/codewitness-bisect-hqhg3tc3/pytest.ini' 'test_case.py::test_result'\nF                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_result __________________________________\n\n    def test_result():\n>       assert measure() == 5\nE       assert 6 == 5\nE        +  where 6 = measure()\n\ntest_case.py:3: AssertionError\n=========================== short test summary info ============================\nFAILED test_case.py::test_result - assert 6 == 5\n1 failed in 0.01s\n2649bff27161bb7d838ab9211482419a0693c2bd is the first 'bad' commit\ncommit 2649bff27161bb7d838ab9211482419a0693c2bd\nAuthor: Benchmark <benchmark@example.invalid>\nDate:   Thu Jan 1 00:00:00 2026 +0000\n\n    revision 1\n\n calc.py | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\nbisect found first 'bad' commit\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-hqhg3tc3/repo",
+        "rev-parse",
+        "refs/bisect/bad"
+      ],
+      "exit_code": 0,
+      "stdout": "2649bff27161bb7d838ab9211482419a0693c2bd\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-hqhg3tc3/repo",
+        "bisect",
+        "log"
+      ],
+      "exit_code": 0,
+      "stdout": "# bad: [69a8cabe248a5f120c4bef085375e9f485c33cb6] revision 3\n# good: [08f16f05b1846a4e3d837de6b6d8fadb60ba36b0] revision 0\ngit bisect start '69a8cabe248a5f120c4bef085375e9f485c33cb6' '08f16f05b1846a4e3d837de6b6d8fadb60ba36b0'\n# bad: [101c4869ddefa81940fec902f8342145d16a8ace] revision 2\ngit bisect bad 101c4869ddefa81940fec902f8342145d16a8ace\n# bad: [2649bff27161bb7d838ab9211482419a0693c2bd] revision 1\ngit bisect bad 2649bff27161bb7d838ab9211482419a0693c2bd\n# first 'bad' commit: [2649bff27161bb7d838ab9211482419a0693c2bd] revision 1\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-hqhg3tc3/repo",
+        "bisect",
+        "reset"
+      ],
+      "exit_code": 0,
+      "stdout": "Your branch is up to date with 'origin/master'.\n",
+      "stderr": "Previous HEAD position was 2649bff revision 1\nSwitched to branch 'master'\n"
+    }
+  ],
+  "bisect_log": "# bad: [69a8cabe248a5f120c4bef085375e9f485c33cb6] revision 3\n# good: [08f16f05b1846a4e3d837de6b6d8fadb60ba36b0] revision 0\ngit bisect start '69a8cabe248a5f120c4bef085375e9f485c33cb6' '08f16f05b1846a4e3d837de6b6d8fadb60ba36b0'\n# bad: [101c4869ddefa81940fec902f8342145d16a8ace] revision 2\ngit bisect bad 101c4869ddefa81940fec902f8342145d16a8ace\n# bad: [2649bff27161bb7d838ab9211482419a0693c2bd] revision 1\ngit bisect bad 2649bff27161bb7d838ab9211482419a0693c2bd\n# first 'bad' commit: [2649bff27161bb7d838ab9211482419a0693c2bd] revision 1\n",
+  "granularity": "commit; fresh trusted clone, pytest without coverage"
+}

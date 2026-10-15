@@ -1,0 +1,169 @@
+{
+  "id": "9a23507e67144e77beb47858a4c8261f",
+  "repository_id": "b5b1565d70f3102dbf229a1eb8db30e6bf10dfce56c8bb0389a910a51ab11e00",
+  "good": "a40a83b0ed76a0e2ab53bf48d296ba58667473b0",
+  "bad": "931bad2a712a1af0b5dd86dabfd68e97a0ea1db2",
+  "test_id": "test_case.py::test_result",
+  "good_run_id": "f06244f3c5714e19ad0928507d9a1c1a",
+  "bad_run_id": "3953c057af264fc58320f6748371185f",
+  "status": "RANKED",
+  "suspects": [
+    {
+      "id": "e99b23f380922af1acc67831b1372808eb313dcfcabb910b4790724e0579baf4",
+      "change_id": "2db00a367373962f056e08c3a038cb5288369bb7f2181cb3a8082e7b639029ab",
+      "commit": "931bad2a712a1af0b5dd86dabfd68e97a0ea1db2",
+      "path": "calc.py",
+      "function": "price",
+      "function_id": "c85c1b799ac19e6791592b7d6178f803d50054d4113337acb3630db0760acd6f",
+      "changed_ranges": [
+        [
+          5,
+          5
+        ]
+      ],
+      "old_ranges": [
+        [
+          5,
+          5
+        ]
+      ],
+      "patch": "diff --git a/calc.py b/calc.py\nindex 989e4c3..c81f1da 100644\n--- a/calc.py\n+++ b/calc.py\n@@ -2 +2 @@ def archive():\n-    return 10\n+    return 11\n@@ -5 +5 @@ def price():\n-    return 3\n+    return 4\n",
+      "tier": 1,
+      "graph_distance": 0,
+      "covered_changed_lines": [
+        5
+      ],
+      "paths": [
+        {
+          "nodes": [
+            "208be42199bfd96ebef26fe04f5929adac5ebc7272311b3b4d3cce72dcd7afcc",
+            "2db00a367373962f056e08c3a038cb5288369bb7f2181cb3a8082e7b639029ab",
+            "c85c1b799ac19e6791592b7d6178f803d50054d4113337acb3630db0760acd6f"
+          ],
+          "relationships": [
+            "CONTAINS",
+            "MODIFIES"
+          ],
+          "kind": "change"
+        },
+        {
+          "nodes": [
+            "3953c057af264fc58320f6748371185f",
+            "c85c1b799ac19e6791592b7d6178f803d50054d4113337acb3630db0760acd6f"
+          ],
+          "relationships": [
+            "COVERS"
+          ],
+          "kind": "observed"
+        },
+        {
+          "nodes": [
+            "3953c057af264fc58320f6748371185f",
+            "31e8f9630cab6913b27059e502fef74ff2bb633484bd735908643e91e37c33cd"
+          ],
+          "relationships": [
+            "EXECUTES"
+          ],
+          "kind": "observed"
+        },
+        {
+          "nodes": [
+            "3953c057af264fc58320f6748371185f",
+            "c90930dd047f323ac98d0da50ed22f410aba0ccb6e51fd1e293a9e72cabe56e7"
+          ],
+          "relationships": [
+            "OBSERVED"
+          ],
+          "kind": "observed"
+        }
+      ],
+      "evidence_ids": [
+        "208be42199bfd96ebef26fe04f5929adac5ebc7272311b3b4d3cce72dcd7afcc",
+        "2db00a367373962f056e08c3a038cb5288369bb7f2181cb3a8082e7b639029ab",
+        "31e8f9630cab6913b27059e502fef74ff2bb633484bd735908643e91e37c33cd",
+        "3953c057af264fc58320f6748371185f",
+        "c85c1b799ac19e6791592b7d6178f803d50054d4113337acb3630db0760acd6f",
+        "c90930dd047f323ac98d0da50ed22f410aba0ccb6e51fd1e293a9e72cabe56e7"
+      ],
+      "explanation": "Changed lines [5] executed in the selected test's contexts.",
+      "warnings": []
+    },
+    {
+      "id": "ba7d0ddce6911d5eda8a4bf8239632a82162d4178a7a326ba9c802f0e469b3ed",
+      "change_id": "2db00a367373962f056e08c3a038cb5288369bb7f2181cb3a8082e7b639029ab",
+      "commit": "931bad2a712a1af0b5dd86dabfd68e97a0ea1db2",
+      "path": "calc.py",
+      "function": "archive",
+      "function_id": "b7a4975b809f02f68804d8663592d6480e504c75a4b061ffb7aafa8bb1d5bf37",
+      "changed_ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "old_ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "patch": "diff --git a/calc.py b/calc.py\nindex 989e4c3..c81f1da 100644\n--- a/calc.py\n+++ b/calc.py\n@@ -2 +2 @@ def archive():\n-    return 10\n+    return 11\n@@ -5 +5 @@ def price():\n-    return 3\n+    return 4\n",
+      "tier": 4,
+      "graph_distance": null,
+      "covered_changed_lines": [],
+      "paths": [
+        {
+          "nodes": [
+            "208be42199bfd96ebef26fe04f5929adac5ebc7272311b3b4d3cce72dcd7afcc",
+            "2db00a367373962f056e08c3a038cb5288369bb7f2181cb3a8082e7b639029ab",
+            "b7a4975b809f02f68804d8663592d6480e504c75a4b061ffb7aafa8bb1d5bf37"
+          ],
+          "relationships": [
+            "CONTAINS",
+            "MODIFIES"
+          ],
+          "kind": "change"
+        },
+        {
+          "nodes": [
+            "3953c057af264fc58320f6748371185f",
+            "31e8f9630cab6913b27059e502fef74ff2bb633484bd735908643e91e37c33cd"
+          ],
+          "relationships": [
+            "EXECUTES"
+          ],
+          "kind": "observed"
+        },
+        {
+          "nodes": [
+            "3953c057af264fc58320f6748371185f",
+            "c90930dd047f323ac98d0da50ed22f410aba0ccb6e51fd1e293a9e72cabe56e7"
+          ],
+          "relationships": [
+            "OBSERVED"
+          ],
+          "kind": "observed"
+        }
+      ],
+      "evidence_ids": [
+        "208be42199bfd96ebef26fe04f5929adac5ebc7272311b3b4d3cce72dcd7afcc",
+        "2db00a367373962f056e08c3a038cb5288369bb7f2181cb3a8082e7b639029ab",
+        "31e8f9630cab6913b27059e502fef74ff2bb633484bd735908643e91e37c33cd",
+        "3953c057af264fc58320f6748371185f",
+        "b7a4975b809f02f68804d8663592d6480e504c75a4b061ffb7aafa8bb1d5bf37",
+        "c90930dd047f323ac98d0da50ed22f410aba0ccb6e51fd1e293a9e72cabe56e7"
+      ],
+      "explanation": "Change lies in the revision range; no positive coverage or bounded dependency evidence was found.",
+      "warnings": []
+    }
+  ],
+  "warnings": [
+    "Renames are represented as deletion/addition; cross-file calls are unresolved.",
+    "931bad2a712a1af0b5dd86dabfd68e97a0ea1db2:test_case.py: 1 unresolved calls",
+    "a40a83b0ed76a0e2ab53bf48d296ba58667473b0:test_case.py: 1 unresolved calls",
+    "Trusted fixture process only; filesystem and network are not sandboxed.",
+    "Trusted fixture process only; filesystem and network are not sandboxed.",
+    "Suspect tiers express evidence relevance, not causality or probability.",
+    "Baselines ran once each; flaky behavior has not been excluded."
+  ]
+}

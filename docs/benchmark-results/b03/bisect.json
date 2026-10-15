@@ -1,0 +1,101 @@
+{
+  "exit_code": 0,
+  "first_bad_commit": "81d1026674ff3ec208790ae35f6cef9f632fd0f0",
+  "duration_seconds": 0.2511505869999837,
+  "actions": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--quiet",
+        "--no-hardlinks",
+        "/tmp/codewitness-blind-inputs-6p527695/b03",
+        "/tmp/codewitness-bisect-_l3q9f4f/repo"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-_l3q9f4f/repo",
+        "bisect",
+        "start",
+        "81d1026674ff3ec208790ae35f6cef9f632fd0f0",
+        "1d110256025b29ffb3eae34899fd946d4b131a34"
+      ],
+      "exit_code": 0,
+      "stdout": "81d1026674ff3ec208790ae35f6cef9f632fd0f0 is the first 'bad' commit\ncommit 81d1026674ff3ec208790ae35f6cef9f632fd0f0\nAuthor: Benchmark <benchmark@example.invalid>\nDate:   Thu Jan 1 00:00:00 2026 +0000\n\n    revision 1\n\n calc.py | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-_l3q9f4f/repo",
+        "bisect",
+        "run",
+        "/home/azfaryasin/Code/Code-Witness/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-c",
+        "/tmp/codewitness-bisect-_l3q9f4f/pytest.ini",
+        "test_case.py::test_result"
+      ],
+      "exit_code": 0,
+      "stdout": "running '/home/azfaryasin/Code/Code-Witness/.venv/bin/python' '-m' 'pytest' '-q' '-c' '/tmp/codewitness-bisect-_l3q9f4f/pytest.ini' 'test_case.py::test_result'\nF                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_result __________________________________\n\n    def test_result():\n>       assert total() == 22\nE       assert 23 == 22\nE        +  where 23 = total()\n\ntest_case.py:3: AssertionError\n=========================== short test summary info ============================\nFAILED test_case.py::test_result - assert 23 == 22\n1 failed in 0.01s\n81d1026674ff3ec208790ae35f6cef9f632fd0f0 is the first 'bad' commit\ncommit 81d1026674ff3ec208790ae35f6cef9f632fd0f0\nAuthor: Benchmark <benchmark@example.invalid>\nDate:   Thu Jan 1 00:00:00 2026 +0000\n\n    revision 1\n\n calc.py | 4 ++--\n 1 file changed, 2 insertions(+), 2 deletions(-)\nbisect found first 'bad' commit\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-_l3q9f4f/repo",
+        "rev-parse",
+        "refs/bisect/bad"
+      ],
+      "exit_code": 0,
+      "stdout": "81d1026674ff3ec208790ae35f6cef9f632fd0f0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-_l3q9f4f/repo",
+        "bisect",
+        "log"
+      ],
+      "exit_code": 0,
+      "stdout": "# bad: [81d1026674ff3ec208790ae35f6cef9f632fd0f0] revision 1\n# good: [1d110256025b29ffb3eae34899fd946d4b131a34] revision 0\ngit bisect start '81d1026674ff3ec208790ae35f6cef9f632fd0f0' '1d110256025b29ffb3eae34899fd946d4b131a34'\n# first 'bad' commit: [81d1026674ff3ec208790ae35f6cef9f632fd0f0] revision 1\n# bad: [81d1026674ff3ec208790ae35f6cef9f632fd0f0] revision 1\ngit bisect bad 81d1026674ff3ec208790ae35f6cef9f632fd0f0\n# first 'bad' commit: [81d1026674ff3ec208790ae35f6cef9f632fd0f0] revision 1\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=/dev/null",
+        "-C",
+        "/tmp/codewitness-bisect-_l3q9f4f/repo",
+        "bisect",
+        "reset"
+      ],
+      "exit_code": 0,
+      "stdout": "Your branch is up to date with 'origin/master'.\n",
+      "stderr": "Already on 'master'\n"
+    }
+  ],
+  "bisect_log": "# bad: [81d1026674ff3ec208790ae35f6cef9f632fd0f0] revision 1\n# good: [1d110256025b29ffb3eae34899fd946d4b131a34] revision 0\ngit bisect start '81d1026674ff3ec208790ae35f6cef9f632fd0f0' '1d110256025b29ffb3eae34899fd946d4b131a34'\n# first 'bad' commit: [81d1026674ff3ec208790ae35f6cef9f632fd0f0] revision 1\n# bad: [81d1026674ff3ec208790ae35f6cef9f632fd0f0] revision 1\ngit bisect bad 81d1026674ff3ec208790ae35f6cef9f632fd0f0\n# first 'bad' commit: [81d1026674ff3ec208790ae35f6cef9f632fd0f0] revision 1\n",
+  "granularity": "commit; fresh trusted clone, pytest without coverage"
+}

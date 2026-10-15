@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
-import { Diff } from "../components/evidence";
+import { Diff, Evidence } from "../components/evidence";
 import {
   filterEdges,
   parseDiff,
@@ -76,4 +76,9 @@ it("exports actual report outcome, commands and limitations", () => {
   expect(md).toContain("pytest test_x.py");
   expect(md).toContain("No causal conclusion");
   expect(md).not.toContain("VERIFIED");
+});
+
+it("reports an empty backend graph without inventing nodes", () => {
+  render(<Evidence graph={{ nodes: [], edges: [] }} suspect={suspect} />);
+  expect(screen.getByText("No evidence nodes available")).toBeVisible();
 });

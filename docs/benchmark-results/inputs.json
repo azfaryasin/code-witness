@@ -1,0 +1,79 @@
+[
+  {
+    "id": "b01",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b01",
+    "good": "4593eeaf12f0a684c7e1b00485678a3a37ec9a69",
+    "bad": "3fa502f405b2eb94a96a69dbcce4913d0f09a987",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b02",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b02",
+    "good": "d869996a8baeb6ea329ea2f5764ecd7963143cb9",
+    "bad": "5ff6825cf6e401679e05fd16a32479d031ecc9e4",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b03",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b03",
+    "good": "1d110256025b29ffb3eae34899fd946d4b131a34",
+    "bad": "81d1026674ff3ec208790ae35f6cef9f632fd0f0",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b04",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b04",
+    "good": "762c61ecc843fa641dafa1c9b517cbdaa4b7eb83",
+    "bad": "ca2d5103145a2be37d2423e9198f3e89c455ecf5",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b05",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b05",
+    "good": "a40a83b0ed76a0e2ab53bf48d296ba58667473b0",
+    "bad": "931bad2a712a1af0b5dd86dabfd68e97a0ea1db2",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b06",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b06",
+    "good": "acb04f041b84f31a355ad9122aa29ddf5061c988",
+    "bad": "caeea0d5cc22e123d422680814afaa9944e38784",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b07",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b07",
+    "good": "c0cc8276308e6ca786f0cb1acc31e48082952b6d",
+    "bad": "4393bd9280e807c1e4b45dda975daf8144b2914f",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b08",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b08",
+    "good": "f2f9bab38c3d20ab981a7ef3b0fb431d7952a028",
+    "bad": "6436c8cafa00a9042d60213f6cf1268699f17aa3",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b09",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b09",
+    "good": "08f16f05b1846a4e3d837de6b6d8fadb60ba36b0",
+    "bad": "69a8cabe248a5f120c4bef085375e9f485c33cb6",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b10",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b10",
+    "good": "f0d4992ac211d7eb494ab02306ee23b45bcba059",
+    "bad": "139d54d680c94f274cfaae1443cdfdd21402b160",
+    "test_id": "test_case.py::test_result"
+  },
+  {
+    "id": "b11",
+    "path": "/tmp/codewitness-blind-inputs-6p527695/b11",
+    "good": "c2ae74a29d5d137cc79acb09427680f034e11d3b",
+    "bad": "eeade881fa0e08fd6ec925e33d56435f3b8f351b",
+    "test_id": "test_case.py::test_result"
+  }
+]

@@ -1,0 +1,677 @@
+[
+  {
+    "case": "b01",
+    "investigation": "b01/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "8dd55c5a2b6d380276ac1753756e0701493f944a115332c7d4e1976a70f46ae2"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "8dd55c5a2b6d380276ac1753756e0701493f944a115332c7d4e1976a70f46ae2",
+            "status": "VERIFIED",
+            "report": "b01/recency-1.json"
+          }
+        ],
+        "verification_seconds": 4.26323603600008,
+        "shared_acquisition_seconds": 1.3578539490000594
+      },
+      "coverage": {
+        "order": [
+          "8dd55c5a2b6d380276ac1753756e0701493f944a115332c7d4e1976a70f46ae2"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "8dd55c5a2b6d380276ac1753756e0701493f944a115332c7d4e1976a70f46ae2",
+            "status": "VERIFIED",
+            "report": "b01/coverage-1.json"
+          }
+        ],
+        "verification_seconds": 4.1037849319999395,
+        "shared_acquisition_seconds": 1.3578539490000594
+      },
+      "graph": {
+        "order": [
+          "8dd55c5a2b6d380276ac1753756e0701493f944a115332c7d4e1976a70f46ae2"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "8dd55c5a2b6d380276ac1753756e0701493f944a115332c7d4e1976a70f46ae2",
+            "status": "VERIFIED",
+            "report": "b01/graph-1.json"
+          }
+        ],
+        "verification_seconds": 4.072172720000026,
+        "shared_acquisition_seconds": 1.3578539490000594
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "3fa502f405b2eb94a96a69dbcce4913d0f09a987",
+      "duration_seconds": 0.3783348140000271,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  },
+  {
+    "case": "b02",
+    "investigation": "b02/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "3a36e7a6cb9be4748162d89afd43c0fd5c3acdb45d06f6ce38a60735315cacee"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "3a36e7a6cb9be4748162d89afd43c0fd5c3acdb45d06f6ce38a60735315cacee",
+            "status": "VERIFIED",
+            "report": "b02/recency-1.json"
+          }
+        ],
+        "verification_seconds": 4.171350530999916,
+        "shared_acquisition_seconds": 1.0990037819999543
+      },
+      "coverage": {
+        "order": [
+          "3a36e7a6cb9be4748162d89afd43c0fd5c3acdb45d06f6ce38a60735315cacee"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "3a36e7a6cb9be4748162d89afd43c0fd5c3acdb45d06f6ce38a60735315cacee",
+            "status": "VERIFIED",
+            "report": "b02/coverage-1.json"
+          }
+        ],
+        "verification_seconds": 4.156987610999977,
+        "shared_acquisition_seconds": 1.0990037819999543
+      },
+      "graph": {
+        "order": [
+          "3a36e7a6cb9be4748162d89afd43c0fd5c3acdb45d06f6ce38a60735315cacee"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "3a36e7a6cb9be4748162d89afd43c0fd5c3acdb45d06f6ce38a60735315cacee",
+            "status": "VERIFIED",
+            "report": "b02/graph-1.json"
+          }
+        ],
+        "verification_seconds": 4.158554241000047,
+        "shared_acquisition_seconds": 1.0990037819999543
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "5ff6825cf6e401679e05fd16a32479d031ecc9e4",
+      "duration_seconds": 0.33522413200000756,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  },
+  {
+    "case": "b03",
+    "investigation": "b03/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "86675ca9c938c8918de531a6ef099b7d1155065edd8e8b41569cf3b180ae3e0b",
+          "2ffa50a61f737105484c32d9ff0bcfea36c12dadac9088bdebd4fecdcd8387ed"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "86675ca9c938c8918de531a6ef099b7d1155065edd8e8b41569cf3b180ae3e0b",
+            "status": "REJECTED",
+            "report": "b03/recency-1.json"
+          },
+          {
+            "suspect_id": "2ffa50a61f737105484c32d9ff0bcfea36c12dadac9088bdebd4fecdcd8387ed",
+            "status": "VERIFIED",
+            "report": "b03/recency-2.json"
+          }
+        ],
+        "verification_seconds": 6.470019096999977,
+        "shared_acquisition_seconds": 1.1051619809999238
+      },
+      "coverage": {
+        "order": [
+          "86675ca9c938c8918de531a6ef099b7d1155065edd8e8b41569cf3b180ae3e0b",
+          "2ffa50a61f737105484c32d9ff0bcfea36c12dadac9088bdebd4fecdcd8387ed"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "86675ca9c938c8918de531a6ef099b7d1155065edd8e8b41569cf3b180ae3e0b",
+            "status": "REJECTED",
+            "report": "b03/coverage-1.json"
+          },
+          {
+            "suspect_id": "2ffa50a61f737105484c32d9ff0bcfea36c12dadac9088bdebd4fecdcd8387ed",
+            "status": "VERIFIED",
+            "report": "b03/coverage-2.json"
+          }
+        ],
+        "verification_seconds": 5.94185379999999,
+        "shared_acquisition_seconds": 1.1051619809999238
+      },
+      "graph": {
+        "order": [
+          "86675ca9c938c8918de531a6ef099b7d1155065edd8e8b41569cf3b180ae3e0b",
+          "2ffa50a61f737105484c32d9ff0bcfea36c12dadac9088bdebd4fecdcd8387ed"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "86675ca9c938c8918de531a6ef099b7d1155065edd8e8b41569cf3b180ae3e0b",
+            "status": "REJECTED",
+            "report": "b03/graph-1.json"
+          },
+          {
+            "suspect_id": "2ffa50a61f737105484c32d9ff0bcfea36c12dadac9088bdebd4fecdcd8387ed",
+            "status": "VERIFIED",
+            "report": "b03/graph-2.json"
+          }
+        ],
+        "verification_seconds": 5.520868251000024,
+        "shared_acquisition_seconds": 1.1051619809999238
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "81d1026674ff3ec208790ae35f6cef9f632fd0f0",
+      "duration_seconds": 0.2511505869999837,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  },
+  {
+    "case": "b04",
+    "investigation": "b04/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "65f0d0bc50749789531961f378dd1733cd369566acf7f38297bca8e96f8e436d",
+          "b19c9043c1156c63cf55a01ae014a04ef61fd55b1c67adfeeecfa7c522939a36"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "65f0d0bc50749789531961f378dd1733cd369566acf7f38297bca8e96f8e436d",
+            "status": "REJECTED",
+            "report": "b04/recency-1.json"
+          },
+          {
+            "suspect_id": "b19c9043c1156c63cf55a01ae014a04ef61fd55b1c67adfeeecfa7c522939a36",
+            "status": "VERIFIED",
+            "report": "b04/recency-2.json"
+          }
+        ],
+        "verification_seconds": 5.3458040189999565,
+        "shared_acquisition_seconds": 0.8094942160000755
+      },
+      "coverage": {
+        "order": [
+          "b19c9043c1156c63cf55a01ae014a04ef61fd55b1c67adfeeecfa7c522939a36",
+          "65f0d0bc50749789531961f378dd1733cd369566acf7f38297bca8e96f8e436d"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "b19c9043c1156c63cf55a01ae014a04ef61fd55b1c67adfeeecfa7c522939a36",
+            "status": "VERIFIED",
+            "report": "b04/coverage-1.json"
+          }
+        ],
+        "verification_seconds": 3.0960560899999336,
+        "shared_acquisition_seconds": 0.8094942160000755
+      },
+      "graph": {
+        "order": [
+          "b19c9043c1156c63cf55a01ae014a04ef61fd55b1c67adfeeecfa7c522939a36",
+          "65f0d0bc50749789531961f378dd1733cd369566acf7f38297bca8e96f8e436d"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "b19c9043c1156c63cf55a01ae014a04ef61fd55b1c67adfeeecfa7c522939a36",
+            "status": "VERIFIED",
+            "report": "b04/graph-1.json"
+          }
+        ],
+        "verification_seconds": 3.130678681999939,
+        "shared_acquisition_seconds": 0.8094942160000755
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "ca2d5103145a2be37d2423e9198f3e89c455ecf5",
+      "duration_seconds": 0.25322674699998515,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  },
+  {
+    "case": "b05",
+    "investigation": "b05/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "ba7d0ddce6911d5eda8a4bf8239632a82162d4178a7a326ba9c802f0e469b3ed",
+          "e99b23f380922af1acc67831b1372808eb313dcfcabb910b4790724e0579baf4"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "ba7d0ddce6911d5eda8a4bf8239632a82162d4178a7a326ba9c802f0e469b3ed",
+            "status": "REJECTED",
+            "report": "b05/recency-1.json"
+          },
+          {
+            "suspect_id": "e99b23f380922af1acc67831b1372808eb313dcfcabb910b4790724e0579baf4",
+            "status": "VERIFIED",
+            "report": "b05/recency-2.json"
+          }
+        ],
+        "verification_seconds": 5.324238623999918,
+        "shared_acquisition_seconds": 0.8161710309999535
+      },
+      "coverage": {
+        "order": [
+          "e99b23f380922af1acc67831b1372808eb313dcfcabb910b4790724e0579baf4",
+          "ba7d0ddce6911d5eda8a4bf8239632a82162d4178a7a326ba9c802f0e469b3ed"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "e99b23f380922af1acc67831b1372808eb313dcfcabb910b4790724e0579baf4",
+            "status": "VERIFIED",
+            "report": "b05/coverage-1.json"
+          }
+        ],
+        "verification_seconds": 3.00985760399999,
+        "shared_acquisition_seconds": 0.8161710309999535
+      },
+      "graph": {
+        "order": [
+          "e99b23f380922af1acc67831b1372808eb313dcfcabb910b4790724e0579baf4",
+          "ba7d0ddce6911d5eda8a4bf8239632a82162d4178a7a326ba9c802f0e469b3ed"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "e99b23f380922af1acc67831b1372808eb313dcfcabb910b4790724e0579baf4",
+            "status": "VERIFIED",
+            "report": "b05/graph-1.json"
+          }
+        ],
+        "verification_seconds": 3.0470936149999943,
+        "shared_acquisition_seconds": 0.8161710309999535
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "931bad2a712a1af0b5dd86dabfd68e97a0ea1db2",
+      "duration_seconds": 0.26547960300001705,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  },
+  {
+    "case": "b06",
+    "investigation": "b06/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "0947cb8daf9d1259a51059f942e06e1237484a2e4d6c52f725f657ae920618ad",
+          "cdb5095d5c44e6dbd3c5f4fcb8cf535914595a65533a222a4b02d677c32d399d"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "0947cb8daf9d1259a51059f942e06e1237484a2e4d6c52f725f657ae920618ad",
+            "status": "VERIFIED",
+            "report": "b06/recency-1.json"
+          }
+        ],
+        "verification_seconds": 3.241915191999965,
+        "shared_acquisition_seconds": 0.8910682370000131
+      },
+      "coverage": {
+        "order": [
+          "0947cb8daf9d1259a51059f942e06e1237484a2e4d6c52f725f657ae920618ad",
+          "cdb5095d5c44e6dbd3c5f4fcb8cf535914595a65533a222a4b02d677c32d399d"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "0947cb8daf9d1259a51059f942e06e1237484a2e4d6c52f725f657ae920618ad",
+            "status": "VERIFIED",
+            "report": "b06/coverage-1.json"
+          }
+        ],
+        "verification_seconds": 3.2743790560000434,
+        "shared_acquisition_seconds": 0.8910682370000131
+      },
+      "graph": {
+        "order": [
+          "0947cb8daf9d1259a51059f942e06e1237484a2e4d6c52f725f657ae920618ad",
+          "cdb5095d5c44e6dbd3c5f4fcb8cf535914595a65533a222a4b02d677c32d399d"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "0947cb8daf9d1259a51059f942e06e1237484a2e4d6c52f725f657ae920618ad",
+            "status": "VERIFIED",
+            "report": "b06/graph-1.json"
+          }
+        ],
+        "verification_seconds": 3.098464523000075,
+        "shared_acquisition_seconds": 0.8910682370000131
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "caeea0d5cc22e123d422680814afaa9944e38784",
+      "duration_seconds": 0.2492599299999938,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  },
+  {
+    "case": "b07",
+    "investigation": "b07/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "99c813c24ce41c5551feb5bc8cc1f34516ef135cdb1746b1e62fc9ac1a84a81d",
+          "aeac008f51a6c659aab48f2e5dc7dc5eb7a0ecd79b947864b3260cc7bf02db5a"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "99c813c24ce41c5551feb5bc8cc1f34516ef135cdb1746b1e62fc9ac1a84a81d",
+            "status": "INCONCLUSIVE",
+            "report": "b07/recency-1.json"
+          },
+          {
+            "suspect_id": "aeac008f51a6c659aab48f2e5dc7dc5eb7a0ecd79b947864b3260cc7bf02db5a",
+            "status": "INCONCLUSIVE",
+            "report": "b07/recency-2.json"
+          }
+        ],
+        "verification_seconds": 2.963206044000003,
+        "shared_acquisition_seconds": 0.783098238999969
+      },
+      "coverage": {
+        "order": [
+          "99c813c24ce41c5551feb5bc8cc1f34516ef135cdb1746b1e62fc9ac1a84a81d",
+          "aeac008f51a6c659aab48f2e5dc7dc5eb7a0ecd79b947864b3260cc7bf02db5a"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "99c813c24ce41c5551feb5bc8cc1f34516ef135cdb1746b1e62fc9ac1a84a81d",
+            "status": "INCONCLUSIVE",
+            "report": "b07/coverage-1.json"
+          },
+          {
+            "suspect_id": "aeac008f51a6c659aab48f2e5dc7dc5eb7a0ecd79b947864b3260cc7bf02db5a",
+            "status": "INCONCLUSIVE",
+            "report": "b07/coverage-2.json"
+          }
+        ],
+        "verification_seconds": 2.9494366180000497,
+        "shared_acquisition_seconds": 0.783098238999969
+      },
+      "graph": {
+        "order": [
+          "99c813c24ce41c5551feb5bc8cc1f34516ef135cdb1746b1e62fc9ac1a84a81d",
+          "aeac008f51a6c659aab48f2e5dc7dc5eb7a0ecd79b947864b3260cc7bf02db5a"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "99c813c24ce41c5551feb5bc8cc1f34516ef135cdb1746b1e62fc9ac1a84a81d",
+            "status": "INCONCLUSIVE",
+            "report": "b07/graph-1.json"
+          },
+          {
+            "suspect_id": "aeac008f51a6c659aab48f2e5dc7dc5eb7a0ecd79b947864b3260cc7bf02db5a",
+            "status": "INCONCLUSIVE",
+            "report": "b07/graph-2.json"
+          }
+        ],
+        "verification_seconds": 3.0428763760000948,
+        "shared_acquisition_seconds": 0.783098238999969
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "4393bd9280e807c1e4b45dda975daf8144b2914f",
+      "duration_seconds": 0.24841054499995607,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  },
+  {
+    "case": "b08",
+    "investigation": "b08/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "74ba2a7ca0c08225e5d57cd51ad9bfcd0a7a02964459a36a84fc5c7e7a7673fa"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "74ba2a7ca0c08225e5d57cd51ad9bfcd0a7a02964459a36a84fc5c7e7a7673fa",
+            "status": "INCONCLUSIVE",
+            "report": "b08/recency-1.json"
+          }
+        ],
+        "verification_seconds": 1.5149439400000801,
+        "shared_acquisition_seconds": 0.7734752190000336
+      },
+      "coverage": {
+        "order": [
+          "74ba2a7ca0c08225e5d57cd51ad9bfcd0a7a02964459a36a84fc5c7e7a7673fa"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "74ba2a7ca0c08225e5d57cd51ad9bfcd0a7a02964459a36a84fc5c7e7a7673fa",
+            "status": "INCONCLUSIVE",
+            "report": "b08/coverage-1.json"
+          }
+        ],
+        "verification_seconds": 1.4573496499999692,
+        "shared_acquisition_seconds": 0.7734752190000336
+      },
+      "graph": {
+        "order": [
+          "74ba2a7ca0c08225e5d57cd51ad9bfcd0a7a02964459a36a84fc5c7e7a7673fa"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "74ba2a7ca0c08225e5d57cd51ad9bfcd0a7a02964459a36a84fc5c7e7a7673fa",
+            "status": "INCONCLUSIVE",
+            "report": "b08/graph-1.json"
+          }
+        ],
+        "verification_seconds": 1.4855027830000154,
+        "shared_acquisition_seconds": 0.7734752190000336
+      }
+    },
+    "bisect": {
+      "skipped": "Actual baselines do not establish PASS/FAIL"
+    }
+  },
+  {
+    "case": "b09",
+    "investigation": "b09/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "636f108369a4235acdc40ee0c73ff1c8f54b5e258e7afdeb75aeda95a1ad0e6c",
+          "a62f7b9664ad976f9d149f3b26d751b503a896f5bc313f45c79f46630f9abc8a",
+          "46dc7f1b28d7e3aefb271dedea6799795e9d86a59e23d33a3751cd1568d769dc"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "636f108369a4235acdc40ee0c73ff1c8f54b5e258e7afdeb75aeda95a1ad0e6c",
+            "status": "REJECTED",
+            "report": "b09/recency-1.json"
+          },
+          {
+            "suspect_id": "a62f7b9664ad976f9d149f3b26d751b503a896f5bc313f45c79f46630f9abc8a",
+            "status": "INCONCLUSIVE",
+            "report": "b09/recency-2.json"
+          },
+          {
+            "suspect_id": "46dc7f1b28d7e3aefb271dedea6799795e9d86a59e23d33a3751cd1568d769dc",
+            "status": "VERIFIED",
+            "report": "b09/recency-3.json"
+          }
+        ],
+        "verification_seconds": 6.859402492999948,
+        "shared_acquisition_seconds": 0.8790779109999676
+      },
+      "coverage": {
+        "order": [
+          "46dc7f1b28d7e3aefb271dedea6799795e9d86a59e23d33a3751cd1568d769dc",
+          "a62f7b9664ad976f9d149f3b26d751b503a896f5bc313f45c79f46630f9abc8a",
+          "636f108369a4235acdc40ee0c73ff1c8f54b5e258e7afdeb75aeda95a1ad0e6c"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "46dc7f1b28d7e3aefb271dedea6799795e9d86a59e23d33a3751cd1568d769dc",
+            "status": "VERIFIED",
+            "report": "b09/coverage-1.json"
+          }
+        ],
+        "verification_seconds": 3.103053212000077,
+        "shared_acquisition_seconds": 0.8790779109999676
+      },
+      "graph": {
+        "order": [
+          "46dc7f1b28d7e3aefb271dedea6799795e9d86a59e23d33a3751cd1568d769dc",
+          "a62f7b9664ad976f9d149f3b26d751b503a896f5bc313f45c79f46630f9abc8a",
+          "636f108369a4235acdc40ee0c73ff1c8f54b5e258e7afdeb75aeda95a1ad0e6c"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "46dc7f1b28d7e3aefb271dedea6799795e9d86a59e23d33a3751cd1568d769dc",
+            "status": "VERIFIED",
+            "report": "b09/graph-1.json"
+          }
+        ],
+        "verification_seconds": 3.018393544999981,
+        "shared_acquisition_seconds": 0.8790779109999676
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "2649bff27161bb7d838ab9211482419a0693c2bd",
+      "duration_seconds": 0.48559830800002146,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  },
+  {
+    "case": "b10",
+    "investigation": "b10/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "0bc9548d55c8d786eb5da9a952c747668b5192f2ab80d491c41ce86d1257718a"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "0bc9548d55c8d786eb5da9a952c747668b5192f2ab80d491c41ce86d1257718a",
+            "status": "VERIFIED",
+            "report": "b10/recency-1.json"
+          }
+        ],
+        "verification_seconds": 3.112221591999969,
+        "shared_acquisition_seconds": 0.8185669499999904
+      },
+      "coverage": {
+        "order": [
+          "0bc9548d55c8d786eb5da9a952c747668b5192f2ab80d491c41ce86d1257718a"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "0bc9548d55c8d786eb5da9a952c747668b5192f2ab80d491c41ce86d1257718a",
+            "status": "VERIFIED",
+            "report": "b10/coverage-1.json"
+          }
+        ],
+        "verification_seconds": 2.9571633669999073,
+        "shared_acquisition_seconds": 0.8185669499999904
+      },
+      "graph": {
+        "order": [
+          "0bc9548d55c8d786eb5da9a952c747668b5192f2ab80d491c41ce86d1257718a"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "0bc9548d55c8d786eb5da9a952c747668b5192f2ab80d491c41ce86d1257718a",
+            "status": "VERIFIED",
+            "report": "b10/graph-1.json"
+          }
+        ],
+        "verification_seconds": 2.958464313000036,
+        "shared_acquisition_seconds": 0.8185669499999904
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "139d54d680c94f274cfaae1443cdfdd21402b160",
+      "duration_seconds": 0.25201154900003075,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  },
+  {
+    "case": "b11",
+    "investigation": "b11/investigation.json",
+    "strategies": {
+      "recency": {
+        "order": [
+          "caeee9b1ef3c090961482fbec02d5205dc21c323afcda759f3a457e2abd21f38",
+          "ef9bb989a0894322995d9badc580bf2033144a28e682b196a8653fbae1fb72e1"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "caeee9b1ef3c090961482fbec02d5205dc21c323afcda759f3a457e2abd21f38",
+            "status": "REJECTED",
+            "report": "b11/recency-1.json"
+          },
+          {
+            "suspect_id": "ef9bb989a0894322995d9badc580bf2033144a28e682b196a8653fbae1fb72e1",
+            "status": "VERIFIED",
+            "report": "b11/recency-2.json"
+          }
+        ],
+        "verification_seconds": 5.4354626800000005,
+        "shared_acquisition_seconds": 0.8105534889999717
+      },
+      "coverage": {
+        "order": [
+          "caeee9b1ef3c090961482fbec02d5205dc21c323afcda759f3a457e2abd21f38",
+          "ef9bb989a0894322995d9badc580bf2033144a28e682b196a8653fbae1fb72e1"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "caeee9b1ef3c090961482fbec02d5205dc21c323afcda759f3a457e2abd21f38",
+            "status": "REJECTED",
+            "report": "b11/coverage-1.json"
+          },
+          {
+            "suspect_id": "ef9bb989a0894322995d9badc580bf2033144a28e682b196a8653fbae1fb72e1",
+            "status": "VERIFIED",
+            "report": "b11/coverage-2.json"
+          }
+        ],
+        "verification_seconds": 5.241745406999939,
+        "shared_acquisition_seconds": 0.8105534889999717
+      },
+      "graph": {
+        "order": [
+          "ef9bb989a0894322995d9badc580bf2033144a28e682b196a8653fbae1fb72e1",
+          "caeee9b1ef3c090961482fbec02d5205dc21c323afcda759f3a457e2abd21f38"
+        ],
+        "experiments": [
+          {
+            "suspect_id": "ef9bb989a0894322995d9badc580bf2033144a28e682b196a8653fbae1fb72e1",
+            "status": "VERIFIED",
+            "report": "b11/graph-1.json"
+          }
+        ],
+        "verification_seconds": 3.142534570000066,
+        "shared_acquisition_seconds": 0.8105534889999717
+      }
+    },
+    "bisect": {
+      "exit_code": 0,
+      "first_bad_commit": "eeade881fa0e08fd6ec925e33d56435f3b8f351b",
+      "duration_seconds": 0.25276102600003014,
+      "granularity": "commit; fresh trusted clone, pytest without coverage"
+    }
+  }
+]

@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import shutil
 import signal
 import socket
 import subprocess
@@ -46,6 +47,16 @@ def main():
     parser.add_argument("--no-open", action="store_true")
     parser.add_argument("--dev", action="store_true")
     args = parser.parse_args()
+    for executable in ("git", "node", "npm"):
+        if shutil.which(executable) is None:
+            raise RuntimeError(f"Missing {executable}; see docs/phase5.md prerequisites")
+    if not args.dev and not (ROOT / "frontend" / ".next" / "BUILD_ID").is_file():
+        raise RuntimeError("Production dashboard is not built; run ./scripts/demo.sh first")
+    for binary in ("redis-server", "falkordb.so"):
+        if not (Path(redislite.__file__).parent / "bin" / binary).is_file():
+            raise RuntimeError(
+                "FalkorDBLite binaries missing; uv sync --frozen --group integration"
+            )
     processes = []
 
     def stop(*_):
@@ -57,8 +68,8 @@ def main():
         repo, good, bad, _ = fixture_repository(root, "unrelated")
         graph_port, api_port = free_port(), free_port()
         binaries = Path(redislite.__file__).parent / "bin"
+        graph_log = open(root / "graph.log", "w")
         try:
-            graph_log = open(root / "graph.log", "w")
             processes.append(
                 subprocess.Popen(
                     [
@@ -141,8 +152,21 @@ def main():
                 webbrowser.open(url)
             while all(p.poll() is None for p in processes):
                 time.sleep(1)
+            failures = [
+                (name, p.returncode)
+                for name, p in zip(("FalkorDB", "FastAPI", "Next.js"), processes)
+                if p.poll() is not None
+            ]
+            graph_log.flush()
+            if processes[0].poll() is not None:
+                print((root / "graph.log").read_text(), file=sys.stderr)
+            raise RuntimeError(f"Demo service exited unexpectedly: {failures}")
         except KeyboardInterrupt:
             pass
+        except Exception:
+            graph_log.flush()
+            print((root / "graph.log").read_text(), file=sys.stderr)
+            raise
         finally:
             signal.signal(signal.SIGTERM, signal.SIG_IGN)
             signal.signal(signal.SIGINT, signal.SIG_IGN)
@@ -155,7 +179,10 @@ def main():
                     try:
                         p.wait(timeout=15)
                     except subprocess.TimeoutExpired:
-                        p.kill()
+                        if p is processes[-1] and len(processes) == 3:
+                            os.killpg(p.pid, signal.SIGKILL)
+                        else:
+                            p.kill()
                         p.wait()
             graph_log.close()
 
